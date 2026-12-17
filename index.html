@@ -4,22 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AprovaFiscal — Planejamento & Inteligência para Concursos</title>
-  
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  
+
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  
-  <!-- Chart.js para gráficos dinâmicos -->
+
+  <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  
-  <!-- Marked.js para renderizar respostas da IA em Markdown -->
+
+  <!-- Marked.js -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
   <script>
@@ -31,30 +31,25 @@
             display: ['Plus Jakarta Sans', 'sans-serif'],
           },
           colors: {
-            // Fundo cálido suave (evita o branco estourado que cansa os olhos)
             cream: {
-              50: '#FBF9F5',
-              100: '#F3EFE6',
-              200: '#E5DEC9',
+              50: '#F7F9FA',
+              100: '#EDF1F3',
+              200: '#E1E6EA',
             },
-            // Verde botânico/esmeralda sereno: reduz ansiedade e sustenta foco contínuo
             emerald: {
-              850: '#1D4E3E',
-              900: '#153B2F',
-              950: '#0D261E',
+              850: '#2E9C7C',
+              900: '#23836A',
+              950: '#1B6652',
             },
-            // Coral-âmbar vibrante e acolhedor: estimula motivação, ação e recompensa
             terracotta: {
-              500: '#D96B38',
-              600: '#C05626',
-              700: '#9A4018',
+              500: '#3DB38C',
+              600: '#2E9C7C',
+              700: '#23836A',
             },
-            // Ameixa-vinho suave: alertas e destaques sem agressividade visual
             bordeaux: {
               700: '#7C3249',
               800: '#612337',
             },
-            // Ardósia-índigo calmo: texto nítido com menor fadiga que preto puro
             navy: {
               800: '#243242',
               900: '#16202C',
@@ -76,7 +71,6 @@
     h1, h2, h3, .font-display {
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
-    /* Estilização customizada para scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -91,7 +85,6 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #B2A286;
     }
-    /* Estilização do conteúdo Markdown gerado pela IA */
     .prose-ai h1, .prose-ai h2, .prose-ai h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
@@ -119,10 +112,10 @@
 </head>
 <body class="min-h-screen flex flex-col md:flex-row antialiased selection:bg-terracotta-500 selection:text-white">
 
-  <!-- Toast / Notificação Flutuante (Substitui alert()) -->
+  <!-- Toast Container -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Modal Genérico de Confirmação / Aviso -->
+  <!-- Modal Genérico de Confirmação -->
   <div id="confirm-modal" class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-cream-200">
       <div class="flex items-center gap-3 text-bordeaux-700 mb-3">
@@ -133,8 +126,8 @@
       </div>
       <p id="confirm-message" class="text-slate-600 text-sm mb-6 leading-relaxed">Tem certeza que deseja prosseguir?</p>
       <div class="flex justify-end gap-3">
-        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-cream-100 transition">Cancelar</button>
-        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-bordeaux-700 text-white hover:bg-bordeaux-800 transition shadow-sm">Confirmar</button>
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-cream-100 transition">Cancelar</button>
+        <button id="confirm-ok-btn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-bordeaux-700 text-white hover:bg-bordeaux-800 transition shadow-sm">Confirmar</button>
       </div>
     </div>
   </div>
@@ -150,15 +143,14 @@
         <span class="text-[11px] text-cream-200/80">Alta Performance em Concursos</span>
       </div>
     </div>
-    <button id="mobile-menu-btn" class="p-2 rounded-xl bg-emerald-850 text-cream-50 hover:bg-emerald-800">
+    <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" class="p-2 rounded-xl bg-emerald-850 text-cream-50 hover:bg-emerald-800">
       <i data-lucide="menu" class="w-6 h-6"></i>
     </button>
   </header>
 
-  <!-- Sidebar / Navegação Lateral -->
+  <!-- Sidebar -->
   <aside id="sidebar" class="fixed inset-y-0 left-0 transform -translate-x-full md:relative md:translate-x-0 transition duration-200 ease-in-out z-40 w-72 bg-emerald-900 text-cream-50 flex flex-col justify-between shrink-0 shadow-xl">
     <div>
-      <!-- Logo Desktop -->
       <div class="p-6 border-b border-emerald-850 hidden md:flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-terracotta-500 flex items-center justify-center shadow-md">
           <i data-lucide="scale" class="w-6 h-6 text-white"></i>
@@ -169,7 +161,7 @@
         </div>
       </div>
 
-      <!-- Mini Cronômetro Ativo na Sidebar -->
+      <!-- Mini Cronômetro na Sidebar -->
       <div class="p-4 mx-4 mt-5 rounded-2xl bg-emerald-950/70 border border-emerald-800/80">
         <div class="flex items-center justify-between mb-1.5">
           <span class="text-[11px] font-semibold uppercase tracking-wider text-cream-200/70 flex items-center gap-1.5">
@@ -180,43 +172,41 @@
         </div>
         <div id="sidebar-timer-display" class="font-display text-2xl font-bold text-white tracking-wider my-1 tabular-nums">00:00:00</div>
         <p id="sidebar-timer-subject" class="text-xs text-cream-200/80 truncate mb-3">Selecione uma matéria no painel</p>
-        <div class="flex gap-2">
-          <button onclick="navigateTo('dashboard')" class="w-full py-1.5 px-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 shadow-sm">
-            <i data-lucide="timer" class="w-3.5 h-3.5"></i> Abrir Timer
-          </button>
-        </div>
+        <button type="button" onclick="navigateTo('dashboard')" class="w-full py-1.5 px-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5 shadow-sm">
+          <i data-lucide="timer" class="w-3.5 h-3.5"></i> Abrir Timer
+        </button>
       </div>
 
-      <!-- Menu de Navegação -->
+      <!-- Navegação -->
       <nav class="p-4 space-y-1.5 mt-2">
-        <button data-nav="dashboard" onclick="navigateTo('dashboard')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition bg-emerald-850 text-white shadow-sm">
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition"><i data-lucide="home" class="w-5 h-5"></i> Home</button>
+        <button type="button" data-nav="ciclos" onclick="navigateTo('ciclos')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-cream-200/85 hover:bg-emerald-850/60 transition"><i data-lucide="repeat" class="w-5 h-5"></i> Planejamento</button>
+        <button type="button" data-nav="dashboard" onclick="navigateTo('dashboard')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition bg-emerald-850 text-white shadow-sm">
           <i data-lucide="layout-dashboard" class="w-5 h-5 text-terracotta-500"></i>
-          Dashboard & Timer
+          Cronômetro & histórico
         </button>
-        <button data-nav="schedule" onclick="navigateTo('schedule')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-cream-200/85 hover:bg-emerald-850/60 hover:text-white transition">
-          <i data-lucide="calendar-clock" class="w-5 h-5"></i>
-          Grade Semanal (20h30)
-        </button>
-        <button data-nav="subjects" onclick="navigateTo('subjects')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-cream-200/85 hover:bg-emerald-850/60 hover:text-white transition">
+        
+        <button type="button" data-nav="edital" onclick="navigateTo('edital')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition"><i data-lucide="list-checks" class="w-5 h-5"></i> Edital verticalizado</button>
+        <button type="button" data-nav="subjects" onclick="navigateTo('subjects')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-cream-200/85 hover:bg-emerald-850/60 hover:text-white transition">
           <i data-lucide="book-open-check" class="w-5 h-5"></i>
-          Matérias, Edital & Leis
+          Matérias & Leis
         </button>
-        <button data-nav="exams" onclick="navigateTo('exams')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-cream-200/85 hover:bg-emerald-850/60 hover:text-white transition">
+        <button type="button" data-nav="exams" onclick="navigateTo('exams')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-cream-200/85 hover:bg-emerald-850/60 hover:text-white transition">
           <i data-lucide="file-check-2" class="w-5 h-5"></i>
           Provas & Simulados
         </button>
-        <button data-nav="error-notebook" onclick="navigateTo('error-notebook')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-cream-200/85 hover:bg-emerald-850/60 hover:text-white transition">
+        <button type="button" data-nav="error-notebook" onclick="navigateTo('error-notebook')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-cream-200/85 hover:bg-emerald-850/60 hover:text-white transition">
           <i data-lucide="alert-circle" class="w-5 h-5 text-terracotta-500"></i>
           Caderno de Erros & Chutes
         </button>
-        <button data-nav="ai-analyst" onclick="navigateTo('ai-analyst')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-cream-200/85 hover:bg-emerald-850/60 hover:text-white transition">
+        <button type="button" data-nav="ai-analyst" onclick="navigateTo('ai-analyst')" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-cream-200/85 hover:bg-emerald-850/60 hover:text-white transition">
           <i data-lucide="sparkles" class="w-5 h-5 text-amber-400"></i>
           Raio-X da Banca (IA)
         </button>
       </nav>
     </div>
 
-    <!-- Rodapé Sidebar: Status Sincronização & Backup -->
+    <!-- Rodapé Sidebar -->
     <div class="p-4 border-t border-emerald-850 space-y-3">
       <div class="flex items-center justify-between text-xs px-2">
         <span class="text-cream-200/80 flex items-center gap-1.5 font-medium">
@@ -226,10 +216,10 @@
         <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-850 text-cream-200 font-semibold">GitHub Ready</span>
       </div>
       <div class="grid grid-cols-2 gap-2">
-        <button onclick="exportBackupJSON()" class="py-2.5 px-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm" title="Exportar Backup JSON">
+        <button type="button" onclick="exportBackupJSON()" class="py-2.5 px-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition shadow-sm">
           <i data-lucide="download" class="w-3.5 h-3.5"></i> Exportar
         </button>
-        <label class="py-2.5 px-2.5 rounded-xl bg-emerald-850 hover:bg-emerald-800 border border-emerald-700/70 text-cream-100 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer" title="Importar Backup JSON">
+        <label class="py-2.5 px-2.5 rounded-xl bg-emerald-850 hover:bg-emerald-800 border border-emerald-700/70 text-cream-100 text-xs font-bold flex items-center justify-center gap-1.5 transition cursor-pointer">
           <i data-lucide="upload" class="w-3.5 h-3.5"></i> Importar
           <input type="file" id="import-json-input" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
         </label>
@@ -238,31 +228,30 @@
     </div>
   </aside>
 
-  <!-- Overlay Mobile Sidebar -->
+  <!-- Overlay Mobile -->
   <div id="sidebar-overlay" class="fixed inset-0 bg-navy-900/50 z-30 hidden md:hidden" onclick="toggleMobileMenu()"></div>
 
-  <!-- Área Principal de Conteúdo -->
+  <!-- Conteúdo Principal -->
   <main class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
 
-    <!-- ===================================================================== -->
-    <!-- SEÇÃO 1: DASHBOARD & VISÃO GERAL                                      -->
-    <!-- ===================================================================== -->
-    <section id="view-dashboard" class="view-section space-y-6">
-      <!-- Cabeçalho -->
+    <!-- DASHBOARD -->
+    <section id="view-home" class="view-section hidden space-y-4"></section>
+    <section id="view-edital" class="view-section hidden space-y-4"></section>
+    <section id="view-ciclos" class="view-section hidden space-y-5"></section>
+    <section id="view-dashboard" class="view-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Visão Geral dos Estudos</h2>
           <p class="text-slate-600 text-sm mt-0.5">Acompanhe suas horas líquidas, constância semanal e evolução rumo à aprovação fiscal.</p>
         </div>
-        <button onclick="openManualLogModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2 self-start sm:self-auto">
+        <button type="button" onclick="openManualLogModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2 self-start sm:self-auto">
           <i data-lucide="plus-circle" class="w-4 h-4"></i> Lançar Horas Manuais
         </button>
       </div>
 
-      <!-- Cards de KPIs -->
+      <!-- KPIs -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- KPI 1: Horas Totais -->
-        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm flex flex-col justify-between transition hover:border-emerald-850/30">
+        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Horas Líquidas Totais</span>
             <div class="p-2.5 rounded-xl bg-emerald-850/10 text-emerald-850">
@@ -275,18 +264,17 @@
           </div>
         </div>
 
-        <!-- KPI 2: Meta Semanal -->
-        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm flex flex-col justify-between transition hover:border-terracotta-500/40">
+        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Meta da Semana</span>
-            <button onclick="editWeeklyGoal()" class="p-1.5 rounded-lg hover:bg-cream-100 text-slate-500 hover:text-terracotta-600 transition" title="Editar meta semanal">
+            <button type="button" onclick="editWeeklyGoal()" class="p-1.5 rounded-lg hover:bg-cream-100 text-slate-500 hover:text-terracotta-600 transition" title="Editar meta semanal">
               <i data-lucide="pencil" class="w-4 h-4"></i>
             </button>
           </div>
           <div class="mt-2">
             <div class="flex items-baseline justify-between">
               <span id="kpi-week-hours" class="text-2xl font-extrabold text-terracotta-600 font-display">0h 00m</span>
-              <span id="kpi-week-goal-label" class="text-xs font-semibold text-slate-500">de 24h</span>
+              <span id="kpi-week-goal-label" class="text-xs font-semibold text-slate-500">de 20.5h</span>
             </div>
             <div class="w-full bg-cream-100 rounded-full h-2.5 mt-2.5 overflow-hidden">
               <div id="kpi-week-progress" class="bg-gradient-to-r from-amber-400 to-terracotta-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
@@ -294,8 +282,7 @@
           </div>
         </div>
 
-        <!-- KPI 3: Desempenho em Questões -->
-        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm flex flex-col justify-between transition hover:border-amber-500/40">
+        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Taxa de Acerto Geral</span>
             <div class="p-2.5 rounded-xl bg-amber-400/20 text-amber-800">
@@ -308,8 +295,7 @@
           </div>
         </div>
 
-        <!-- KPI 4: Progresso do Edital -->
-        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm flex flex-col justify-between transition hover:border-sky-600/30">
+        <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm flex flex-col justify-between">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Tópicos Dominados</span>
             <div class="p-2.5 rounded-xl bg-sky-500/15 text-sky-800">
@@ -323,9 +309,8 @@
         </div>
       </div>
 
-      <!-- Grid: Cronômetro Integrado + Gráfico por Matéria -->
+      <!-- Timer + Gráfico -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Cronômetro de Estudo Líquido (5 cols) -->
         <div class="lg:col-span-5 bg-gradient-to-br from-emerald-900 via-emerald-900 to-emerald-950 text-cream-50 rounded-2xl p-6 shadow-md flex flex-col justify-between relative overflow-hidden">
           <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-amber-400/10 pointer-events-none"></div>
           <div class="absolute -left-12 -bottom-12 w-36 h-36 rounded-full bg-emerald-500/10 pointer-events-none"></div>
@@ -335,20 +320,16 @@
                 <i data-lucide="timer" class="w-4 h-4 text-terracotta-500"></i>
                 Estação de Foco
               </span>
-              <!-- Seletor de Modo: Cronômetro Livre vs Pomodoro -->
               <div class="flex bg-emerald-950 p-1 rounded-xl text-xs">
-                <button id="mode-stopwatch-btn" onclick="setTimerMode('stopwatch')" class="px-2.5 py-1 rounded-lg bg-terracotta-500 text-white font-semibold transition">Livre</button>
-                <button id="mode-pomodoro-btn" onclick="setTimerMode('pomodoro')" class="px-2.5 py-1 rounded-lg text-cream-200/80 hover:text-white font-medium transition">Pomodoro 50m</button>
+                <button id="mode-stopwatch-btn" type="button" onclick="setTimerMode('stopwatch')" class="px-2.5 py-1 rounded-lg bg-terracotta-500 text-white font-semibold transition">Livre</button>
+                <button id="mode-pomodoro-btn" type="button" onclick="setTimerMode('pomodoro')" class="px-2.5 py-1 rounded-lg text-cream-200/80 hover:text-white font-medium transition">Pomodoro 50m</button>
               </div>
             </div>
 
-            <!-- Seletor de Matéria e Assunto -->
             <div class="space-y-3 mb-5">
               <div>
                 <label class="block text-xs text-cream-200/80 mb-1">Matéria em Estudo</label>
-                <select id="timer-subject-select" onchange="updateTimerSubject()" class="w-full bg-emerald-950 border border-emerald-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-terracotta-500">
-                  <!-- Populado via JS -->
-                </select>
+                <select id="timer-subject-select" onchange="updateTimerSubject()" class="w-full bg-emerald-950 border border-emerald-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-terracotta-500"></select>
               </div>
               <div>
                 <label class="block text-xs text-cream-200/80 mb-1">Assunto / Observação rápida (opcional)</label>
@@ -357,27 +338,24 @@
             </div>
           </div>
 
-          <!-- Display Principal -->
           <div class="text-center my-2">
             <div id="main-timer-display" class="font-display text-5xl sm:text-6xl font-extrabold tracking-tight text-white tabular-nums">00:00:00</div>
             <p id="timer-subtext" class="text-xs text-cream-200/70 mt-1.5">Pressione iniciar quando começar a estudar de fato</p>
           </div>
 
-          <!-- Botões de Controle -->
           <div class="grid grid-cols-3 gap-2.5 mt-5">
-            <button id="timer-start-btn" onclick="startTimer()" class="col-span-1 py-3 px-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm transition flex items-center justify-center gap-1.5 shadow">
+            <button id="timer-start-btn" type="button" onclick="startTimer()" class="col-span-1 py-3 px-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm transition flex items-center justify-center gap-1.5 shadow">
               <i data-lucide="play" class="w-4 h-4 fill-current"></i> Iniciar
             </button>
-            <button id="timer-pause-btn" onclick="pauseTimer()" disabled class="col-span-1 py-3 px-3 rounded-xl bg-emerald-850 hover:bg-emerald-800 disabled:opacity-40 text-cream-50 font-semibold text-sm transition flex items-center justify-center gap-1.5">
+            <button id="timer-pause-btn" type="button" onclick="pauseTimer()" disabled class="col-span-1 py-3 px-3 rounded-xl bg-emerald-850 hover:bg-emerald-800 disabled:opacity-40 text-cream-50 font-semibold text-sm transition flex items-center justify-center gap-1.5">
               <i data-lucide="pause" class="w-4 h-4"></i> Pausar
             </button>
-            <button id="timer-save-btn" onclick="saveTimerSession()" disabled class="col-span-1 py-3 px-3 rounded-xl bg-cream-50 hover:bg-white disabled:opacity-40 text-emerald-950 font-bold text-sm transition flex items-center justify-center gap-1.5 shadow">
+            <button id="timer-save-btn" type="button" onclick="saveTimerSession()" disabled class="col-span-1 py-3 px-3 rounded-xl bg-cream-50 hover:bg-white disabled:opacity-40 text-emerald-950 font-bold text-sm transition flex items-center justify-center gap-1.5 shadow">
               <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-850"></i> Salvar
             </button>
           </div>
         </div>
 
-        <!-- Gráfico de Distribuição por Matéria (7 cols) -->
         <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-cream-200 shadow-sm flex flex-col justify-between">
           <div class="flex items-center justify-between mb-4">
             <div>
@@ -392,18 +370,14 @@
         </div>
       </div>
 
-      <!-- Card Resumo da Grade de Hoje -->
-      <div id="today-schedule-banner" class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <!-- Populado via JS -->
-      </div>
+      <!-- Grade de Hoje -->
+      <div id="today-schedule-banner" class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4"></div>
 
-      <!-- Últimas Sessões de Estudo -->
+      <!-- Histórico Recente -->
       <div class="bg-white rounded-2xl border border-cream-200 shadow-sm overflow-hidden">
-        <div class="p-5 border-b border-cream-100 flex items-center justify-between">
-          <div>
-            <h3 class="font-bold text-navy-900 text-base">Histórico Recente de Sessões</h3>
-            <p class="text-xs text-slate-500">Últimos registros de estudo líquido</p>
-          </div>
+        <div class="p-5 border-b border-cream-100">
+          <h3 class="font-bold text-navy-900 text-base">Histórico Recente de Sessões</h3>
+          <p class="text-xs text-slate-500">Últimos registros de estudo líquido</p>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -416,18 +390,13 @@
                 <th class="py-3 px-5 font-semibold text-right">Ação</th>
               </tr>
             </thead>
-            <tbody id="recent-sessions-tbody" class="divide-y divide-cream-100 text-sm">
-              <!-- Populado via JS -->
-            </tbody>
+            <tbody id="recent-sessions-tbody" class="divide-y divide-cream-100 text-sm"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-
-    <!-- ===================================================================== -->
-    <!-- SEÇÃO 1.5: GRADE DE HORÁRIOS SEMANAIS                                 -->
-    <!-- ===================================================================== -->
+    <!-- GRADE SEMANAL -->
     <section id="view-schedule" class="view-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -435,14 +404,13 @@
             <i data-lucide="calendar-check" class="w-3.5 h-3.5 text-terracotta-500"></i> Ciclo Semanal • Carga Total: 20h30
           </div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Grade de Horários Semanais</h2>
-          <p class="text-slate-600 text-sm mt-0.5">Planejamento semanal do Núcleo Duro. Clique em qualquer bloco para editar ou iniciar no cronômetro.</p>
+          <p class="text-slate-600 text-sm mt-0.5">Clique em qualquer bloco para iniciar no cronômetro ou passe o mouse para editar.</p>
         </div>
-        <button onclick="resetDefaultSchedule()" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-emerald-900 text-xs font-bold transition flex items-center gap-2 self-start sm:self-auto border border-cream-200">
+        <button type="button" onclick="resetDefaultSchedule()" class="px-4 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-emerald-900 text-xs font-bold transition flex items-center gap-2 self-start sm:self-auto border border-cream-200">
           <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Restaurar Grade Padrão
         </button>
       </div>
 
-      <!-- Tabela Responsiva da Grade Semanal -->
       <div class="bg-white rounded-2xl border border-cream-200 shadow-sm overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -455,98 +423,43 @@
                 <th class="py-4 px-5 font-bold text-right">Carga do Dia</th>
               </tr>
             </thead>
-            <tbody id="weekly-schedule-tbody" class="divide-y divide-cream-200 text-sm">
-              <!-- Populado via JS -->
-            </tbody>
+            <tbody id="weekly-schedule-tbody" class="divide-y divide-cream-200 text-sm"></tbody>
             <tfoot>
               <tr class="bg-cream-50 border-t-2 border-cream-200 font-bold text-navy-900">
                 <td colspan="4" class="py-3.5 px-5 text-xs uppercase tracking-wider text-slate-600">Carga Horária Líquida Planejada na Semana</td>
-                <td id="weekly-schedule-total-footer" class="py-3.5 px-5 text-right text-base font-extrabold text-terracotta-600 font-display">20h30</td>
+                <td class="py-3.5 px-5 text-right text-base font-extrabold text-terracotta-600 font-display">20h30</td>
               </tr>
             </tfoot>
           </table>
         </div>
       </div>
-
-      <!-- Cards de Resumo de Carga por Matéria na Grade -->
-      <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm">
-        <h3 class="font-bold text-navy-900 text-sm mb-3 flex items-center gap-2">
-          <i data-lucide="pie-chart" class="w-4 h-4 text-terracotta-500"></i> Distribuição Semanal Planejada (Ciclo Básico + Revisão)
-        </h3>
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-xs">
-          <div class="p-3 rounded-xl bg-cream-50 border border-cream-200">
-            <span class="text-slate-500 block">Dir. Constitucional</span>
-            <span class="font-extrabold text-navy-900 text-sm">2h45 / sem</span>
-          </div>
-          <div class="p-3 rounded-xl bg-cream-50 border border-cream-200">
-            <span class="text-slate-500 block">Dir. Administrativo</span>
-            <span class="font-extrabold text-navy-900 text-sm">2h45 / sem</span>
-          </div>
-          <div class="p-3 rounded-xl bg-cream-50 border border-cream-200">
-            <span class="text-slate-500 block">Tecnologia da Inf.</span>
-            <span class="font-extrabold text-navy-900 text-sm">2h45 / sem</span>
-          </div>
-          <div class="p-3 rounded-xl bg-cream-50 border border-cream-200">
-            <span class="text-slate-500 block">Contabilidade</span>
-            <span class="font-extrabold text-navy-900 text-sm">2h30 / sem</span>
-          </div>
-          <div class="p-3 rounded-xl bg-cream-50 border border-cream-200">
-            <span class="text-slate-500 block">Dir. Tributário</span>
-            <span class="font-extrabold text-navy-900 text-sm">2h30 / sem</span>
-          </div>
-          <div class="p-3 rounded-xl bg-cream-50 border border-cream-200">
-            <span class="text-slate-500 block">Português</span>
-            <span class="font-extrabold text-navy-900 text-sm">2h15 / sem</span>
-          </div>
-          <div class="p-3 rounded-xl bg-cream-50 border border-cream-200">
-            <span class="text-slate-500 block">RLM</span>
-            <span class="font-extrabold text-navy-900 text-sm">2h15 / sem</span>
-          </div>
-          <div class="p-3 rounded-xl bg-cream-50 border border-cream-200">
-            <span class="text-slate-500 block">Reforma Trib. (LTC)</span>
-            <span class="font-extrabold text-navy-900 text-sm">1h15 / sem</span>
-          </div>
-          <div class="p-3 rounded-xl bg-terracotta-500/10 border border-terracotta-500/30 col-span-2 sm:col-span-1">
-            <span class="text-terracotta-700 font-semibold block">Revisão / Erros</span>
-            <span class="font-extrabold text-terracotta-700 text-sm">1h30 / sem</span>
-          </div>
-        </div>
-      </div>
     </section>
 
-
-    <!-- ===================================================================== -->
-    <!-- SEÇÃO 2: GESTÃO DE MATÉRIAS, ASSUNTOS (EDITAL) E LEGISLAÇÃO           -->
-    <!-- ===================================================================== -->
+    <!-- MATÉRIAS, EDITAL & LEIS -->
     <section id="view-subjects" class="view-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Matérias, Edital Verticalizado & Leis</h2>
           <p class="text-slate-600 text-sm mt-0.5">Gerencie cada disciplina, acompanhe tópicos do edital, questões e cadastre leis secas/súmulas.</p>
         </div>
-        <button onclick="openAddSubjectModal()" class="px-4 py-2.5 rounded-xl bg-emerald-850 hover:bg-emerald-900 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2 self-start sm:self-auto">
+        <button type="button" onclick="openAddSubjectModal()" class="px-4 py-2.5 rounded-xl bg-emerald-850 hover:bg-emerald-900 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2 self-start sm:self-auto">
           <i data-lucide="folder-plus" class="w-4 h-4"></i> Nova Matéria
         </button>
       </div>
 
-      <!-- Grade de Cards das Matérias -->
       <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 rounded-2xl border border-cream-200 shadow-sm">
         <div class="flex flex-wrap gap-2" id="phase-filter-buttons">
-          <button onclick="setSubjectPhaseFilter('all')" data-phase-filter="all" class="phase-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-900 text-white transition">Todas (23)</button>
-          <button onclick="setSubjectPhaseFilter('Ciclo Básico (Núcleo Duro)')" data-phase-filter="Ciclo Básico (Núcleo Duro)" class="phase-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-100 text-navy-900 hover:bg-cream-200 transition">1. Ciclo Básico — Núcleo Duro</button>
-          <button onclick="setSubjectPhaseFilter('Segunda Onda (Pré-Edital)')" data-phase-filter="Segunda Onda (Pré-Edital)" class="phase-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-100 text-navy-900 hover:bg-cream-200 transition">2. Segunda Onda (60%+)</button>
-          <button onclick="setSubjectPhaseFilter('Pausada / Pós-Edital')" data-phase-filter="Pausada / Pós-Edital" class="phase-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-100 text-slate-600 hover:bg-cream-200 transition">3. Pausadas / Pós-Edital</button>
+          <button type="button" onclick="setSubjectPhaseFilter('all')" data-phase-filter="all" class="phase-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-900 text-white transition">Todas</button>
+          <button type="button" onclick="setSubjectPhaseFilter('Ciclo Básico (Núcleo Duro)')" data-phase-filter="Ciclo Básico (Núcleo Duro)" class="phase-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-100 text-navy-900 hover:bg-cream-200 transition">1. Ciclo Básico — Núcleo Duro</button>
+          <button type="button" onclick="setSubjectPhaseFilter('Segunda Onda (Pré-Edital)')" data-phase-filter="Segunda Onda (Pré-Edital)" class="phase-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-100 text-navy-900 hover:bg-cream-200 transition">2. Segunda Onda (60%+)</button>
+          <button type="button" onclick="setSubjectPhaseFilter('Pausada / Pós-Edital')" data-phase-filter="Pausada / Pós-Edital" class="phase-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-100 text-slate-600 hover:bg-cream-200 transition">3. Pausadas / Pós-Edital</button>
         </div>
         <span class="text-xs text-slate-500 font-medium px-2">O Dashboard prioriza as matérias ativas nos ciclos 1 e 2</span>
       </div>
 
-      <div id="subjects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        <!-- Populado via JS -->
-      </div>
+      <div id="subjects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-      <!-- Painel Detalhado da Matéria Selecionada -->
       <div id="subject-detail-panel" class="hidden bg-white rounded-2xl border border-cream-200 shadow-md overflow-hidden">
-        <!-- Cabeçalho da Matéria -->
         <div class="bg-emerald-900 text-cream-50 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div class="flex flex-wrap items-center gap-2.5">
@@ -556,33 +469,30 @@
             <h3 id="detail-subject-title" class="text-2xl font-extrabold text-white mt-1.5">Nome da Matéria</h3>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <select id="detail-subject-phase-select" onchange="changeSubjectPhase(selectedSubjectId, this.value)" class="px-3 py-2 rounded-xl bg-emerald-950 border border-emerald-700 text-cream-50 text-xs font-semibold focus:outline-none">
+            <select id="detail-subject-phase-select" onchange="changeSubjectPhase(window.selectedSubjectId, this.value)" class="px-3 py-2 rounded-xl bg-emerald-950 border border-emerald-700 text-cream-50 text-xs font-semibold focus:outline-none">
               <option value="Ciclo Básico (Núcleo Duro)">1. Ciclo Básico (Núcleo Duro)</option>
               <option value="Segunda Onda (Pré-Edital)">2. Segunda Onda (Pré-Edital)</option>
               <option value="Pausada / Pós-Edital">3. Pausada / Pós-Edital</option>
             </select>
-            <button onclick="openManualLogModal(selectedSubjectId)" class="px-3.5 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition flex items-center gap-1.5">
+            <button type="button" onclick="openManualLogModal(window.selectedSubjectId)" class="px-3.5 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-semibold transition flex items-center gap-1.5">
               <i data-lucide="clock" class="w-4 h-4"></i> + Horas
             </button>
-            <button onclick="deleteSubject(selectedSubjectId)" class="px-3.5 py-2 rounded-xl bg-bordeaux-700 hover:bg-bordeaux-800 text-white text-xs font-semibold transition flex items-center gap-1.5">
+            <button type="button" onclick="deleteSubject(window.selectedSubjectId)" class="px-3.5 py-2 rounded-xl bg-bordeaux-700 hover:bg-bordeaux-800 text-white text-xs font-semibold transition flex items-center gap-1.5">
               <i data-lucide="trash-2" class="w-4 h-4"></i> Excluir Matéria
             </button>
           </div>
         </div>
 
-        <!-- Abas Internas da Matéria -->
         <div class="border-b border-cream-200 bg-cream-50 px-6 flex gap-6 overflow-x-auto">
-          <button onclick="switchSubjectTab('topics')" id="subtab-topics" class="subtab-btn py-3.5 text-sm font-bold border-b-2 border-terracotta-500 text-terracotta-600 whitespace-nowrap flex items-center gap-2">
+          <button type="button" onclick="switchSubjectTab('topics')" id="subtab-topics" class="subtab-btn py-3.5 text-sm font-bold border-b-2 border-terracotta-500 text-terracotta-600 whitespace-nowrap flex items-center gap-2">
             <i data-lucide="list-checks" class="w-4 h-4"></i> Assuntos / Edital Verticalizado
           </button>
-          <button onclick="switchSubjectTab('laws')" id="subtab-laws" class="subtab-btn py-3.5 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-navy-900 whitespace-nowrap flex items-center gap-2">
+          <button type="button" onclick="switchSubjectTab('laws')" id="subtab-laws" class="subtab-btn py-3.5 text-sm font-semibold border-b-2 border-transparent text-slate-600 hover:text-navy-900 whitespace-nowrap flex items-center gap-2">
             <i data-lucide="book-marked" class="w-4 h-4"></i> Principais Leis, Súmulas & Resumos
           </button>
         </div>
 
-        <!-- Conteúdo Aba 1: Assuntos / Edital Verticalizado -->
         <div id="subtab-content-topics" class="p-6 space-y-5">
-          <!-- Formulário rápido para adicionar assunto -->
           <form onsubmit="addTopicToSubject(event)" class="flex flex-col sm:flex-row gap-3 bg-cream-50 p-4 rounded-xl border border-cream-200">
             <input type="text" id="new-topic-name" required placeholder="Ex: Obrigação Tributária e Fato Gerador (CTN arts. 113-118)" class="flex-1 bg-white border border-cream-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-emerald-850" />
             <select id="new-topic-status" class="bg-white border border-cream-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-emerald-850">
@@ -596,7 +506,6 @@
             </button>
           </form>
 
-          <!-- Tabela de Assuntos -->
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
@@ -608,42 +517,32 @@
                   <th class="py-3 px-4 font-semibold text-right">Ações</th>
                 </tr>
               </thead>
-              <tbody id="subject-topics-tbody" class="divide-y divide-cream-100 text-sm">
-                <!-- Populado via JS -->
-              </tbody>
+              <tbody id="subject-topics-tbody" class="divide-y divide-cream-100 text-sm"></tbody>
             </table>
           </div>
         </div>
 
-        <!-- Conteúdo Aba 2: Principais Leis / Lei Seca -->
         <div id="subtab-content-laws" class="hidden p-6 space-y-5">
-          <!-- Formulário para cadastrar Lei / Súmula -->
           <form onsubmit="addLawToSubject(event)" class="bg-cream-50 p-4 rounded-xl border border-cream-200 space-y-3">
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <input type="text" id="new-law-title" required placeholder="Diploma / Norma (ex: CTN - Lei 5.172/66)" class="bg-white border border-cream-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-emerald-850" />
-              <input type="text" id="new-law-articles" placeholder="Artigos / Súmulas (ex: Arts. 150 a 152; Súmula 584 STF)" class="bg-white border border-cream-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-emerald-850" />
+              <input type="text" id="new-law-articles" placeholder="Artigos / Súmulas (ex: Arts. 150 a 152)" class="bg-white border border-cream-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-emerald-850" />
               <input type="url" id="new-law-link" placeholder="Link Planalto / Jusbrasil (opcional)" class="bg-white border border-cream-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-emerald-850" />
             </div>
             <div class="flex flex-col sm:flex-row gap-3">
-              <input type="text" id="new-law-notes" placeholder="Resumo rápido / Pegadinhas de lei seca / Prazos importantes..." class="flex-1 bg-white border border-cream-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-emerald-850" />
+              <input type="text" id="new-law-notes" placeholder="Resumo rápido / Pegadinhas de lei seca / Prazos..." class="flex-1 bg-white border border-cream-200 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:border-emerald-850" />
               <button type="submit" class="px-5 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold transition whitespace-nowrap">
                 + Cadastrar Norma
               </button>
             </div>
           </form>
 
-          <!-- Lista de Leis Cadastradas -->
-          <div id="subject-laws-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- Populado via JS -->
-          </div>
+          <div id="subject-laws-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
       </div>
     </section>
 
-
-    <!-- ===================================================================== -->
-    <!-- SEÇÃO 3: PROVAS ANTIGAS & SIMULADOS CRONOMETRADOS                     -->
-    <!-- ===================================================================== -->
+    <!-- PROVAS & SIMULADOS -->
     <section id="view-exams" class="view-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -651,25 +550,19 @@
           <p class="text-slate-600 text-sm mt-0.5">Registre seu histórico de provas anteriores ou realize um simulado cronometrado com gabarito.</p>
         </div>
         <div class="flex flex-wrap gap-2.5">
-          <button onclick="openSimulatorModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2">
+          <button type="button" onclick="openSimulatorModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2">
             <i data-lucide="play-circle" class="w-4 h-4"></i> Iniciar Simulado Cronometrado
           </button>
-          <button onclick="openRegisterExamModal()" class="px-4 py-2.5 rounded-xl bg-emerald-850 hover:bg-emerald-900 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2">
+          <button type="button" onclick="openRegisterExamModal()" class="px-4 py-2.5 rounded-xl bg-emerald-850 hover:bg-emerald-900 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2">
             <i data-lucide="plus" class="w-4 h-4"></i> Registrar Prova Realizada
           </button>
         </div>
       </div>
 
-      <!-- Lista de Provas / Simulados Registrados -->
-      <div id="exams-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Populado via JS -->
-      </div>
+      <div id="exams-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
-
-    <!-- ===================================================================== -->
-    <!-- SEÇÃO 3.5: CADERNO DE ERROS & QUESTÕES ACERTADAS NO CHUTE             -->
-    <!-- ===================================================================== -->
+    <!-- CADERNO DE ERROS & CHUTES -->
     <section id="view-error-notebook" class="view-section hidden space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
@@ -679,12 +572,11 @@
           <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Caderno de Erros & Chutes</h2>
           <p class="text-slate-600 text-sm mt-0.5">Registre o que errou por falta de domínio (e qual resposta marcou) e marque os acertos no chute que ainda não são pontos sólidos.</p>
         </div>
-        <button onclick="openAddErrorModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2 self-start sm:self-auto">
+        <button type="button" onclick="openAddErrorModal()" class="px-4 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-semibold shadow-sm transition flex items-center gap-2 self-start sm:self-auto">
           <i data-lucide="plus-circle" class="w-4 h-4"></i> Nova Questão no Caderno
         </button>
       </div>
 
-      <!-- Resumo Rápido -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="bg-white p-4 rounded-2xl border border-cream-200 shadow-sm flex items-center justify-between">
           <div>
@@ -715,43 +607,32 @@
         </div>
       </div>
 
-      <!-- Filtros por Tipo e Matéria -->
       <div class="bg-white p-4 rounded-2xl border border-cream-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex flex-wrap gap-2" id="error-type-filter-buttons">
-          <button onclick="setErrorTypeFilter('all')" data-error-filter="all" class="error-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-900 text-white transition">Todos</button>
-          <button onclick="setErrorTypeFilter('wrong_unknown')" data-error-filter="wrong_unknown" class="error-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-100 text-navy-900 hover:bg-cream-200 transition">Errei (Não Sabia)</button>
-          <button onclick="setErrorTypeFilter('guessed_right')" data-error-filter="guessed_right" class="error-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-100 text-navy-900 hover:bg-cream-200 transition">Acertei no Chute (Ponto Frágil)</button>
+          <button type="button" onclick="setErrorTypeFilter('all')" data-error-filter="all" class="error-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-900 text-white transition">Todos</button>
+          <button type="button" onclick="setErrorTypeFilter('wrong_unknown')" data-error-filter="wrong_unknown" class="error-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-100 text-navy-900 hover:bg-cream-200 transition">Errei (Não Sabia)</button>
+          <button type="button" onclick="setErrorTypeFilter('guessed_right')" data-error-filter="guessed_right" class="error-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-cream-100 text-navy-900 hover:bg-cream-200 transition">Acertei no Chute (Ponto Frágil)</button>
         </div>
         <select id="error-subject-filter" onchange="renderErrorNotebookSection()" class="bg-cream-50 border border-cream-200 rounded-xl px-3.5 py-2 text-xs font-semibold text-navy-900 focus:outline-none focus:border-emerald-850">
           <option value="all">Todas as matérias</option>
         </select>
       </div>
 
-      <!-- Lista de Registros do Caderno de Erros -->
-      <div id="error-notebook-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Populado via JS -->
-      </div>
+      <div id="error-notebook-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
     </section>
 
-
-    <!-- ===================================================================== -->
-    <!-- SEÇÃO 4: ANALISADOR DE BANCA & TENDÊNCIAS COM IA (GEMINI API)         -->
-    <!-- ===================================================================== -->
+    <!-- RAIO-X DA BANCA -->
     <section id="view-ai-analyst" class="view-section hidden space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-800 text-xs font-bold mb-1.5">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Inteligência Artificial Especializada em Concursos
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Raio-X da Banca & Previsão de Cobrança</h2>
-          <p class="text-slate-600 text-sm mt-0.5">Descubra o perfil psicológico e técnico da banca, pegadinhas clássicas e gere questões inéditas.</p>
+      <div>
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-800 text-xs font-bold mb-1.5">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Inteligência Artificial Especializada em Concursos
         </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">Raio-X da Banca & Previsão de Cobrança</h2>
+        <p class="text-slate-600 text-sm mt-0.5">Descubra o perfil psicológico e técnico da banca, pegadinhas clássicas e gere questões inéditas.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- Painel de Configuração da Análise (5 cols) -->
         <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-cream-200 shadow-sm space-y-4 h-fit">
-          <!-- Campo Opcional de Chave Gemini API para GitHub Pages -->
           <div class="p-3.5 rounded-xl bg-cream-50 border border-cream-200 space-y-2">
             <div class="flex items-center justify-between">
               <label for="gemini-api-key-input" class="text-[11px] font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
@@ -765,7 +646,7 @@
               <input type="password" id="gemini-api-key-input" onchange="saveGeminiApiKey(this.value)" placeholder="Cole sua chave AIza... (salva só no navegador)" class="flex-1 bg-white border border-cream-200 rounded-lg px-3 py-1.5 text-xs text-navy-900 focus:outline-none focus:border-emerald-850" />
               <button type="button" onclick="saveGeminiApiKey(document.getElementById('gemini-api-key-input').value, true)" class="px-2.5 py-1.5 rounded-lg bg-emerald-850 hover:bg-emerald-900 text-white text-xs font-semibold transition">Salvar</button>
             </div>
-            <p class="text-[11px] text-slate-500 leading-snug">Sem chave? Sem problemas! Os botões abaixo ativam o <strong>Guia Estratégico Offline</strong> das bancas.</p>
+            <p class="text-[11px] text-slate-500 leading-snug">Sem chave? Os botões abaixo ativam o <strong>Guia Estratégico Offline</strong> das bancas.</p>
           </div>
 
           <div>
@@ -775,9 +656,6 @@
               <option value="FCC (Fundação Carlos Chagas)">FCC (Fundação Carlos Chagas)</option>
               <option value="Cebraspe / CESPE">Cebraspe / CESPE</option>
               <option value="VUNESP">VUNESP</option>
-              <option value="CEPERJ / FGV Fiscal">CEPERJ</option>
-              <option value="IBFC">IBFC</option>
-              <option value="Outra Banca (especificar abaixo)">Outra Banca (especificar abaixo)</option>
             </select>
           </div>
 
@@ -788,22 +666,21 @@
 
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-              Questões Anteriores ou Trecho do Edital <span class="text-slate-400 font-normal normal-case">(Opcional, mas recomendado)</span>
+              Questões Anteriores ou Trecho do Edital <span class="text-slate-400 font-normal normal-case">(Opcional)</span>
             </label>
-            <textarea id="ai-context-textarea" rows="5" placeholder="Cole aqui 1 a 3 questões antigas dessa banca sobre o assunto, ou o texto verticalizado do edital para a IA dissecar o padrão de cobrança..." class="w-full bg-cream-50 border border-cream-200 rounded-xl p-3.5 text-sm text-navy-900 focus:outline-none focus:border-emerald-850"></textarea>
+            <textarea id="ai-context-textarea" rows="4" placeholder="Cole aqui questões antigas ou o trecho do edital..." class="w-full bg-cream-50 border border-cream-200 rounded-xl p-3.5 text-sm text-navy-900 focus:outline-none focus:border-emerald-850"></textarea>
           </div>
 
           <div class="pt-2 space-y-2.5">
-            <button id="btn-analyze-banca" onclick="runBancaAnalysis('profile')" class="w-full py-3 px-4 rounded-xl bg-emerald-850 hover:bg-emerald-900 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+            <button type="button" onclick="runBancaAnalysis('profile')" class="w-full py-3 px-4 rounded-xl bg-emerald-850 hover:bg-emerald-900 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
               <i data-lucide="radar" class="w-4 h-4 text-amber-400"></i> Analisar Perfil da Banca & Pegadinhas
             </button>
-            <button id="btn-generate-questions" onclick="runBancaAnalysis('questions')" class="w-full py-3 px-4 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
-              <i data-lucide="file-question" class="w-4 h-4"></i> Gerar 3 Questões Inéditas Estilo Banca
+            <button type="button" onclick="runBancaAnalysis('questions')" class="w-full py-3 px-4 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+              <i data-lucide="file-question" class="w-4 h-4"></i> Gerar Roteiro / Questões Estilo Banca
             </button>
           </div>
         </div>
 
-        <!-- Painel de Resultado da IA (7 cols) -->
         <div class="lg:col-span-7 space-y-5">
           <div class="bg-white p-6 rounded-2xl border border-cream-200 shadow-sm min-h-[420px] flex flex-col">
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-cream-100">
@@ -811,39 +688,32 @@
                 <i data-lucide="brain-circuit" class="w-5 h-5 text-terracotta-500"></i>
                 Relatório Estratégico da IA
               </span>
-              <button id="btn-save-ai-report" onclick="saveCurrentAiReport()" class="hidden px-3 py-1.5 rounded-lg bg-cream-100 hover:bg-cream-200 text-emerald-900 text-xs font-semibold transition flex items-center gap-1.5">
+              <button id="btn-save-ai-report" type="button" onclick="saveCurrentAiReport()" class="hidden px-3 py-1.5 rounded-lg bg-cream-100 hover:bg-cream-200 text-emerald-900 text-xs font-semibold transition flex items-center gap-1.5">
                 <i data-lucide="bookmark-plus" class="w-3.5 h-3.5"></i> Salvar no Histórico
               </button>
             </div>
 
-            <!-- Estado Vazio -->
             <div id="ai-empty-state" class="flex-1 flex flex-col items-center justify-center text-center p-6 text-slate-400">
               <div class="w-14 h-14 rounded-2xl bg-cream-100 text-terracotta-500 flex items-center justify-center mb-3">
                 <i data-lucide="sparkles" class="w-7 h-7"></i>
               </div>
               <p class="font-semibold text-slate-600 text-sm">Pronto para mapear sua prova</p>
-              <p class="text-xs max-w-md mt-1">Escolha a banca, digite o assunto (ou cole questões passadas) e clique em um dos botões ao lado para receber uma análise cirúrgica.</p>
+              <p class="text-xs max-w-md mt-1">Escolha a banca, digite o assunto e clique em um dos botões ao lado.</p>
             </div>
 
-            <!-- Estado Carregando -->
             <div id="ai-loading-state" class="hidden flex-1 flex flex-col items-center justify-center text-center p-6">
               <div class="w-12 h-12 border-4 border-cream-200 border-t-terracotta-500 rounded-full animate-spin mb-4"></div>
               <p class="font-bold text-navy-900 text-sm">Dissecando o estilo da banca...</p>
-              <p class="text-xs text-slate-500 mt-1">Analisando jurisprudência, literalidade de lei e padrões de alternativas.</p>
             </div>
 
-            <!-- Resultado Renderizado -->
             <div id="ai-result-content" class="hidden prose-ai text-slate-700 overflow-y-auto max-h-[600px] pr-2"></div>
           </div>
 
-          <!-- Histórico de Análises Salvas -->
           <div class="bg-white p-5 rounded-2xl border border-cream-200 shadow-sm">
             <h3 class="font-bold text-navy-900 text-sm mb-3 flex items-center gap-2">
-              <i data-lucide="history" class="w-4 h-4 text-emerald-850"></i> Análises Salvas na sua Conta
+              <i data-lucide="history" class="w-4 h-4 text-emerald-850"></i> Análises Salvas
             </h3>
-            <div id="saved-ai-reports-list" class="space-y-2.5">
-              <!-- Populado via JS -->
-            </div>
+            <div id="saved-ai-reports-list" class="space-y-2.5"></div>
           </div>
         </div>
       </div>
@@ -851,16 +721,12 @@
 
   </main>
 
-  <!-- ======================================================================= -->
-  <!-- MODAIS INTERATIVOS (LANÇAMENTO MANUAL, NOVA MATÉRIA, QUESTÕES, SIMULADO) -->
-  <!-- ======================================================================= -->
-
-  <!-- Modal 1: Lançar Horas Manuais -->
+  <!-- MODAIS -->
   <div id="modal-manual-log" class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-cream-200">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold text-navy-900">Lançar Horas Líquidas</h3>
-        <button onclick="closeModal('modal-manual-log')" class="text-slate-400 hover:text-navy-900"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeModal('modal-manual-log')" class="text-slate-400 hover:text-navy-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="submitManualLog(event)" class="space-y-4">
         <div>
@@ -874,7 +740,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-slate-600 mb-1">Minutos</label>
-            <input type="number" id="manual-log-minutes" min="0" max="59" value="30" class="w-full bg-cream-50 border border-cream-200 rounded-xl px-3.5 py-2.5 text-sm" />
+            <input type="number" id="manual-log-minutes" min="0" max="59" value="15" class="w-full bg-cream-50 border border-cream-200 rounded-xl px-3.5 py-2.5 text-sm" />
           </div>
         </div>
         <div>
@@ -893,12 +759,11 @@
     </div>
   </div>
 
-  <!-- Modal 2: Adicionar Nova Matéria -->
   <div id="modal-add-subject" class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-cream-200">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold text-navy-900">Cadastrar Nova Matéria</h3>
-        <button onclick="closeModal('modal-add-subject')" class="text-slate-400 hover:text-navy-900"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeModal('modal-add-subject')" class="text-slate-400 hover:text-navy-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="submitNewSubject(event)" class="space-y-4">
         <div>
@@ -921,12 +786,11 @@
     </div>
   </div>
 
-  <!-- Modal 3: Atualizar Questões de um Assunto -->
   <div id="modal-topic-questions" class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-cream-200">
       <div class="flex items-center justify-between mb-2">
         <h3 class="text-lg font-bold text-navy-900">Registrar Bateria de Questões</h3>
-        <button onclick="closeModal('modal-topic-questions')" class="text-slate-400 hover:text-navy-900"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeModal('modal-topic-questions')" class="text-slate-400 hover:text-navy-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <p id="modal-topic-title" class="text-xs text-slate-500 mb-4 font-medium"></p>
       <form onsubmit="submitTopicQuestions(event)" class="space-y-4">
@@ -948,12 +812,11 @@
     </div>
   </div>
 
-  <!-- Modal 4: Registrar Prova Antiga Realizada -->
   <div id="modal-register-exam" class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-cream-200">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold text-navy-900">Registrar Prova Anterior / Simulado</h3>
-        <button onclick="closeModal('modal-register-exam')" class="text-slate-400 hover:text-navy-900"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeModal('modal-register-exam')" class="text-slate-400 hover:text-navy-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="submitRegisterExam(event)" class="space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -968,7 +831,6 @@
               <option value="FCC">FCC</option>
               <option value="Cebraspe">Cebraspe</option>
               <option value="VUNESP">VUNESP</option>
-              <option value="Outra">Outra</option>
             </select>
           </div>
         </div>
@@ -988,7 +850,7 @@
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Análise pós-prova / Pontos fracos</label>
-          <textarea id="exam-notes" rows="3" placeholder="Ex: Errei 4 questões de ICMS substituição tributária e perdi tempo em RLM..." class="w-full bg-cream-50 border border-cream-200 rounded-xl p-3 text-sm"></textarea>
+          <textarea id="exam-notes" rows="3" placeholder="Ex: Errei 4 questões de ICMS e perdi tempo em RLM..." class="w-full bg-cream-50 border border-cream-200 rounded-xl p-3 text-sm"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button type="button" onclick="closeModal('modal-register-exam')" class="px-4 py-2 rounded-xl text-sm text-slate-600 hover:bg-cream-100">Cancelar</button>
@@ -998,18 +860,16 @@
     </div>
   </div>
 
-  <!-- Modal 5: Modo Simulado Interativo Cronometrado -->
   <div id="modal-simulator" class="fixed inset-0 bg-navy-900/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-cream-200 max-h-[90vh] flex flex-col">
       <div class="flex items-center justify-between pb-3 border-b border-cream-200">
         <div>
           <h3 class="text-lg font-bold text-navy-900">Cartão-Resposta & Simulado Cronometrado</h3>
-          <p class="text-xs text-slate-500">Resolva sua prova em PDF marcando o gabarito aqui com cronômetro ativo</p>
+          <p class="text-xs text-slate-500">Resolva sua prova marcando o gabarito aqui com cronômetro ativo</p>
         </div>
-        <button onclick="closeSimulatorModal()" class="text-slate-400 hover:text-navy-900"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeSimulatorModal()" class="text-slate-400 hover:text-navy-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <!-- Passo 1: Configuração -->
       <div id="sim-setup-step" class="py-6 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
@@ -1030,38 +890,32 @@
             <input type="number" id="sim-q-count" value="20" min="5" max="120" class="w-full bg-cream-50 border border-cream-200 rounded-xl px-3 py-2 text-sm" />
           </div>
         </div>
-        <button onclick="startInteractiveSimulator()" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm transition">
+        <button type="button" onclick="startInteractiveSimulator()" class="w-full py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold text-sm transition">
           Gerar Cartão-Resposta e Iniciar Cronômetro
         </button>
       </div>
 
-      <!-- Passo 2: Cartão Resposta Ativo -->
       <div id="sim-active-step" class="hidden flex-1 overflow-y-auto py-4 space-y-4">
         <div class="flex items-center justify-between bg-emerald-900 text-white px-4 py-3 rounded-xl sticky top-0 z-10">
           <span class="text-xs font-semibold uppercase tracking-wider">Tempo de Prova:</span>
           <span id="sim-timer-display" class="font-display text-xl font-extrabold tabular-nums">00:00:00</span>
           <span id="sim-live-score" class="text-xs font-bold bg-terracotta-500 px-2.5 py-1 rounded-lg">0 acertos</span>
         </div>
-
-        <p class="text-xs text-slate-500">Marque sua resposta e, ao final, preencha o gabarito oficial para correção automática:</p>
-        <div id="sim-questions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <!-- Gerado via JS -->
-        </div>
+        <div id="sim-questions-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
       </div>
 
       <div id="sim-footer-actions" class="hidden pt-4 border-t border-cream-200 flex justify-end gap-2.5">
-        <button onclick="closeSimulatorModal()" class="px-4 py-2 rounded-xl text-sm text-slate-600 hover:bg-cream-100">Cancelar</button>
-        <button onclick="finishAndSaveSimulator()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-850 hover:bg-emerald-900 text-white">Finalizar e Salvar Resultado</button>
+        <button type="button" onclick="closeSimulatorModal()" class="px-4 py-2 rounded-xl text-sm text-slate-600 hover:bg-cream-100">Cancelar</button>
+        <button type="button" onclick="finishAndSaveSimulator()" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-850 hover:bg-emerald-900 text-white">Finalizar e Salvar Resultado</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal 6: Registrar Questão no Caderno de Erros & Chutes -->
   <div id="modal-error-entry" class="fixed inset-0 bg-navy-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-cream-200 max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-bold text-navy-900">Registrar no Caderno de Erros & Chutes</h3>
-        <button onclick="closeModal('modal-error-entry')" class="text-slate-400 hover:text-navy-900"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeModal('modal-error-entry')" class="text-slate-400 hover:text-navy-900"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <form onsubmit="submitErrorEntry(event)" class="space-y-4">
         <div>
@@ -1098,6 +952,7 @@
           </div>
         </div>
 
+        <label class="block text-xs font-semibold">Em qual ciclo errei<input type="number" min="1" id="err-entry-cycle" class="w-full bg-cream-50 border border-cream-200 rounded-xl p-2.5 text-sm"></label>
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Enunciado ou Resumo da Questão</label>
           <textarea id="err-entry-statement" rows="2" placeholder="Cole o ponto central da questão ou o comando que gerou dúvida..." class="w-full bg-cream-50 border border-cream-200 rounded-xl p-3 text-sm"></textarea>
@@ -1105,7 +960,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-slate-600 mb-1">Por que não sabia / O que falta consolidar?</label>
-          <textarea id="err-entry-reason" rows="2" required placeholder="Ex: Não lembrava a exceção do art. 135 do CTN ou chutei eliminando duas alternativas sem domínio..." class="w-full bg-cream-50 border border-cream-200 rounded-xl p-3 text-sm"></textarea>
+          <textarea id="err-entry-reason" rows="2" required placeholder="Ex: Não lembrava a exceção do art. 135 do CTN ou chutei..." class="w-full bg-cream-50 border border-cream-200 rounded-xl p-3 text-sm"></textarea>
         </div>
 
         <div class="flex justify-end gap-2 pt-2">
@@ -1116,9 +971,6 @@
     </div>
   </div>
 
-  <!-- ======================================================================= -->
-  <!-- JAVASCRIPT PRINCIPAL (100% ESTÁTICO / GITHUB PAGES READY)               -->
-  <!-- ======================================================================= -->
   <script>
     const STORAGE_KEY = 'aprovafiscal_data_v3';
     const API_KEY_STORAGE = 'aprovafiscal_gemini_api_key';
@@ -1133,14 +985,10 @@
       { day: 'Domingo', dayIndex: 0, block1: 'Português (1h00)', block2: 'RLM (1h00)', block3: 'Revisão / Caderno de Erros (1h30)', load: '3h30' }
     ];
 
-    // Estado Principal da Aplicação (Organizado por Ciclos Estratégicos da Área Fiscal)
     const DEFAULT_STATE = {
       weeklyGoalHours: 20.5,
       weeklySchedule: JSON.parse(JSON.stringify(DEFAULT_WEEKLY_SCHEDULE)),
       subjects: [
-        // =====================================================================
-        // 1. ATIVAR IMEDIATAMENTE (CICLO BÁSICO — NÚCLEO DURO)
-        // =====================================================================
         {
           id: 'sub-port',
           name: 'Português (Curso Básico)',
@@ -1150,9 +998,7 @@
             { id: 't-port-2', name: 'Sintaxe da Oração e do Período / Pontuação', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
             { id: 't-port-3', name: 'Concordância, Regência e Crase', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
           ],
-          laws: [
-            { id: 'l-port-1', title: 'Manual de Redação da Presidência', articles: 'Atributos da Redação Oficial', link: '', notes: 'Clareza, concisão, impessoalidade e formalidade.' }
-          ]
+          laws: []
         },
         {
           id: 'sub-rlm',
@@ -1160,8 +1006,7 @@
           category: 'Ciclo Básico (Núcleo Duro)',
           topics: [
             { id: 't-rlm-1', name: 'Lógica Proposicional, Equivalências e Negação', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-rlm-2', name: 'Análise Combinatória e Probabilidade', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-rlm-3', name: 'Matemática Financeira (Juros, Descontos e Taxas)', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
+            { id: 't-rlm-2', name: 'Análise Combinatória e Probabilidade', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
           ],
           laws: []
         },
@@ -1170,12 +1015,11 @@
           name: 'Direito Constitucional',
           category: 'Ciclo Básico (Núcleo Duro)',
           topics: [
-            { id: 't-const-1', name: 'Direitos e Garantias Fundamentais e Remédios Constitucionais', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-const-2', name: 'Organização do Estado, Repartição de Competências e Administração Pública', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-const-3', name: 'Controle de Constitucionalidade e Processo Legislativo', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
+            { id: 't-const-1', name: 'Direitos e Garantias Fundamentais', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
+            { id: 't-const-2', name: 'Organização do Estado e Administração Pública', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
           ],
           laws: [
-            { id: 'l-const-1', title: 'Constituição Federal de 1988', articles: 'Arts. 5º, 37 a 41, 59 a 69 e 102', link: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm', notes: 'Base obrigatória para Administrativo, Tributário e AFO.' }
+            { id: 'l-const-1', title: 'Constituição Federal de 1988', articles: 'Arts. 5º, 37 a 41 e 145 a 162', link: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm', notes: 'Base fundamental.' }
           ]
         },
         {
@@ -1183,28 +1027,21 @@
           name: 'Direito Administrativo',
           category: 'Ciclo Básico (Núcleo Duro)',
           topics: [
-            { id: 't-adm-1', name: 'Organização Administrativa, Poderes e Atos Administrativos', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-adm-2', name: 'Licitações e Contratos Administrativos (Lei 14.133/2021)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-adm-3', name: 'Agentes Públicos, Improbidade e Responsabilidade Civil', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
+            { id: 't-adm-1', name: 'Atos, Poderes e Organização Administrativa', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
+            { id: 't-adm-2', name: 'Licitações e Contratos (Lei 14.133/2021)', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
           ],
-          laws: [
-            { id: 'l-adm-1', title: 'Lei 14.133/2021 (Nova Lei de Licitações)', articles: 'Arts. 28 a 33 (Modalidades), Art. 75 (Dispensa)', link: 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.htm', notes: 'Decorar limites de dispensa e critérios de julgamento.' },
-            { id: 'l-adm-2', title: 'Lei 8.429/1992 (Improbidade Administrativa)', articles: 'Alterações da Lei 14.230/2021', link: '', notes: 'Exigência de dolo específico; fim da modalidade culposa.' }
-          ]
+          laws: []
         },
         {
           id: 'sub-trib',
           name: 'Direito Tributário',
           category: 'Ciclo Básico (Núcleo Duro)',
           topics: [
-            { id: 't-trib-1', name: 'Sistema Tributário Nacional e Limitações ao Poder de Tributar', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-trib-2', name: 'Competência Tributária e Espécies Tributárias', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-trib-3', name: 'Obrigação, Responsabilidade, Crédito e Lançamento (CTN)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-trib-4', name: 'Suspensão, Extinção e Exclusão do Crédito Tributário', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
+            { id: 't-trib-1', name: 'Sistema Tributário Nacional e Limitações', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
+            { id: 't-trib-2', name: 'Obrigação, Responsabilidade e Crédito (CTN)', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
           ],
           laws: [
-            { id: 'l-trib-1', title: 'Código Tributário Nacional (Lei 5.172/66)', articles: 'Arts. 96 a 208 (Normas Gerais)', link: 'https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm', notes: 'Art. 151 (Suspensão), Art. 156 (Extinção), Art. 175 (Exclusão).' },
-            { id: 'l-trib-2', title: 'Constituição Federal de 1988', articles: 'Arts. 145 a 162 (Sistema Tributário Nacional)', link: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm', notes: 'Imunidades, princípios e repartição das receitas tributárias.' }
+            { id: 'l-trib-1', title: 'Código Tributário Nacional (Lei 5.172/66)', articles: 'Arts. 96 a 208', link: 'https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm', notes: 'Lei seca essencial.' }
           ]
         },
         {
@@ -1212,285 +1049,165 @@
           name: 'Legislação Tributária sobre o Consumo (LTC) — Reforma Tributária',
           category: 'Ciclo Básico (Núcleo Duro)',
           topics: [
-            { id: 't-ltc-1', name: 'Emenda Constitucional 132/2023 (Reforma Tributária)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-ltc-2', name: 'IBS (Imposto sobre Bens e Serviços) e CBS (Contribuição sobre Bens e Serviços)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-ltc-3', name: 'Imposto Seletivo (IS), Cashback, Cesta Básica e Transição Federativa', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
+            { id: 't-ltc-1', name: 'EC 132/2023 e LC 214/2025 (IBS e CBS)', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
           ],
-          laws: [
-            { id: 'l-ltc-1', title: 'Emenda Constitucional 132/2023', articles: 'Arts. 156-A e 195, V da CF/88', link: 'https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc132.htm', notes: 'Princípio do destino, não cumulatividade plena e Comitê Gestor do IBS.' },
-            { id: 'l-ltc-2', title: 'Lei Complementar 214/2025 (Regulamentação IBS/CBS/IS)', articles: 'Normas Gerais do IVA Dual', link: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm', notes: 'Fato gerador, base de cálculo, split payment e regimes específicos.' }
-          ]
+          laws: []
         },
         {
           id: 'sub-cont-possati',
           name: 'Contabilidade Geral e Avançada (Prof. Gilmar Possati)',
           category: 'Ciclo Básico (Núcleo Duro)',
           topics: [
-            { id: 't-cp-1', name: 'Estrutura Conceitual (CPC 00) e Patrimônio', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-cp-2', name: 'Balanço Patrimonial, DRE, DFC, DVA e DMPL', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-cp-3', name: 'CPCs Avançados (CPC 01, 04, 15, 18, 25, 27, 47)', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
+            { id: 't-cp-1', name: 'CPC 00 e Demonstrações Contábeis', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
           ],
-          laws: [
-            { id: 'l-cp-1', title: 'Lei 6.404/1976 (Lei das S.A.) e Pronunciamentos CPC', articles: 'Arts. 176 a 205', link: 'https://www.planalto.gov.br/ccivil_03/leis/l6404consol.htm', notes: 'Curso principal escolhido para velocidade e objetividade.' }
-          ]
+          laws: []
         },
         {
           id: 'sub-ti',
           name: 'Tecnologia da Informação (Curso Completo)',
           category: 'Ciclo Básico (Núcleo Duro)',
           topics: [
-            { id: 't-ti-1', name: 'Banco de Dados Relacional, SQL e Modelagem (MER)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-ti-2', name: 'Business Intelligence (BI), Data Warehouse, ETL e Big Data', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-ti-3', name: 'Engenharia de Software, Metodologias Ágeis e COBIT/ITIL', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
+            { id: 't-ti-1', name: 'Banco de Dados, SQL, BI e LGPD', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
           ],
-          laws: [
-            { id: 'l-ti-1', title: 'Lei 13.709/2018 (LGPD)', articles: 'Arts. 5º a 16 (Tratamento de Dados)', link: 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm', notes: 'Priorizada no lugar de Informática Básica para o padrão atual dos fiscos.' }
-          ]
+          laws: []
         },
-
-        // =====================================================================
-        // 2. SEGUNDA ONDA DO PRÉ-EDITAL (ENTRAM AO CONCLUIR 60%+ DO GRUPO 1)
-        // =====================================================================
         {
           id: 'sub-aud',
           name: 'Auditoria',
           category: 'Segunda Onda (Pré-Edital)',
-          topics: [
-            { id: 't-aud-1', name: 'Normas de Auditoria Independente (NBC TA 200, 300, 315, 320)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-aud-2', name: 'Evidências, Procedimentos de Auditoria e Amostragem', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-aud-3', name: 'Relatório do Auditor Independente (Opiniões Modificadas)', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
-          laws: [
-            { id: 'l-aud-1', title: 'NBC TA 700, 705 e 706 (Relatórios de Auditoria)', articles: 'Opinião com Ressalva, Adversa e Abstenção', link: '', notes: 'Diferenciar distorção relevante não generalizada vs. generalizada.' }
-          ]
+          topics: [{ id: 't-aud-1', name: 'Normas NBC TA e Evidências', status: 'Não iniciado', totalQ: 0, correctQ: 0 }],
+          laws: []
         },
         {
           id: 'sub-est',
           name: 'Estatística',
           category: 'Segunda Onda (Pré-Edital)',
-          topics: [
-            { id: 't-est-1', name: 'Medidas de Tendência Central e Dispersão', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-est-2', name: 'Distribuições de Probabilidade (Binomial, Poisson, Normal)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-est-3', name: 'Inferência Estatística, Amostragem e Regressão', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
+          topics: [{ id: 't-est-1', name: 'Probabilidade e Inferência', status: 'Não iniciado', totalQ: 0, correctQ: 0 }],
           laws: []
         },
         {
           id: 'sub-civ-paulo',
           name: 'Direito Civil (Prof. Paulo Sousa)',
           category: 'Segunda Onda (Pré-Edital)',
-          topics: [
-            { id: 't-civp-1', name: 'LINDB, Pessoas Naturais/Jurídicas e Bens', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-civp-2', name: 'Fatos, Atos e Negócios Jurídicos (Validade e Defeitos)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-civp-3', name: 'Prescrição, Decadência, Obrigações e Contratos', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
-          laws: [
-            { id: 'l-civp-1', title: 'Código Civil (Lei 10.406/2002) e LINDB', articles: 'Arts. 1º a 232 (Parte Geral)', link: 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm', notes: 'Curso titular selecionado para a tríade jurídica complementar.' }
-          ]
+          topics: [{ id: 't-civ-1', name: 'LINDB, Pessoas e Negócio Jurídico', status: 'Não iniciado', totalQ: 0, correctQ: 0 }],
+          laws: []
         },
         {
           id: 'sub-emp',
           name: 'Direito Empresarial',
           category: 'Segunda Onda (Pré-Edital)',
-          topics: [
-            { id: 't-emp-1', name: 'Teoria Geral da Empresa, Empresário e Estabelecimento', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-emp-2', name: 'Direito Societário (Sociedade Limitada e S.A.)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-emp-3', name: 'Títulos de Crédito, Falência e Recuperação Judicial', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
-          laws: [
-            { id: 'l-emp-1', title: 'Lei 11.101/2005 (Falências e Recuperação)', articles: 'Arts. 47 a 84 (Recuperação Judicial e Classificação de Créditos)', link: 'https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.htm', notes: 'Ordem de classificação dos créditos na falência (art. 83) cai muito!' }
-          ]
+          topics: [{ id: 't-emp-1', name: 'Direito Societário e Falência', status: 'Não iniciado', totalQ: 0, correctQ: 0 }],
+          laws: []
         },
         {
           id: 'sub-pen',
           name: 'Direito Penal',
           category: 'Segunda Onda (Pré-Edital)',
-          topics: [
-            { id: 't-pen-1', name: 'Aplicação da Lei Penal e Teoria Geral do Crime', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-pen-2', name: 'Crimes contra a Administração Pública (Peculato, Corrupção, Prevaricação)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-pen-3', name: 'Crimes contra a Ordem Tributária e Fé Pública', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
-          laws: [
-            { id: 'l-pen-1', title: 'Código Penal (DL 2.848/40) e Lei 8.137/90', articles: 'CP Arts. 312 a 337-A; Lei 8.137/90 Arts. 1º a 3º', link: 'https://www.planalto.gov.br/ccivil_03/leis/l8137.htm', notes: 'Súmula Vinculante 24 (lançamento definitivo nos crimes materiais).' }
-          ]
+          topics: [{ id: 't-pen-1', name: 'Crimes contra a Administração e Ordem Tributária', status: 'Não iniciado', totalQ: 0, correctQ: 0 }],
+          laws: []
         },
         {
           id: 'sub-custos',
           name: 'Contabilidade de Custos',
           category: 'Segunda Onda (Pré-Edital)',
-          topics: [
-            { id: 't-cust-1', name: 'Terminologia e Classificação de Custos (Fixos, Variáveis, Diretos, Indiretos)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-cust-2', name: 'Custeio por Absorção, Custeio Variável e Custeio ABC', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-cust-3', name: 'Margem de Contribuição, Ponto de Equilíbrio e Alavancagem', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
+          topics: [{ id: 't-cust-1', name: 'Sistemas de Custeio e Margem de Contribuição', status: 'Não iniciado', totalQ: 0, correctQ: 0 }],
           laws: []
         },
-
-        // =====================================================================
-        // 3. PAUSAR / DEIXAR APENAS PARA PÓS-EDITAL (E CURSOS DUPLICADOS)
-        // =====================================================================
         {
           id: 'sub-lte',
           name: 'Legislação Tributária Estadual (Todos Estados)',
           category: 'Pausada / Pós-Edital',
-          topics: [
-            { id: 't-lte-1', name: 'ICMS: Fato Gerador, Contribuinte, Base de Cálculo e Alíquotas', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-lte-2', name: 'Não-Cumulatividade, Créditos de ICMS e Substituição Tributária', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-lte-3', name: 'ITCMD e IPVA (Normas Gerais e Jurisprudência)', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
-          laws: [
-            { id: 'l-lte-1', title: 'Lei Complementar 87/1996 (Lei Kandir - ICMS)', articles: 'Arts. 1º a 26', link: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp87.htm', notes: 'Ativar apenas quando definir a SEFAZ alvo (cada UF tem seu RICMS).' }
-          ]
+          topics: [{ id: 't-lte-1', name: 'ICMS / ITCMD / IPVA', status: 'Não iniciado', totalQ: 0, correctQ: 0 }],
+          laws: []
         },
         {
           id: 'sub-ltm',
           name: 'Legislação Tributária Municipal',
           category: 'Pausada / Pós-Edital',
-          topics: [
-            { id: 't-ltm-1', name: 'ISSQN: Fato Gerador, Local da Prestação e Lista de Serviços', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-ltm-2', name: 'IPTU e ITBI (Regras Constitucionais e Jurisprudência)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-ltm-3', name: 'Simples Nacional (LC 123/2006) Aplicado aos Municípios', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
-          laws: [
-            { id: 'l-ltm-1', title: 'Lei Complementar 116/2003 (Lei Nacional do ISS)', articles: 'Arts. 1º a 8º-A e Lista Anexa', link: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp116.htm', notes: 'Ativar quando focar em um ISS específico (ex.: Osasco, Sorocaba ou Campinas).' }
-          ]
+          topics: [{ id: 't-ltm-1', name: 'ISS / IPTU / ITBI', status: 'Não iniciado', totalQ: 0, correctQ: 0 }],
+          laws: []
         },
         {
           id: 'sub-cont-pub',
           name: 'Contabilidade Pública (Curso Completo)',
           category: 'Pausada / Pós-Edital',
-          topics: [
-            { id: 't-cpub-1', name: 'MCASP, NBC TSP Estrutura Conceitual e Plano de Contas (PCASP)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-cpub-2', name: 'Variações Patrimoniais (VPA/VPD) e Lançamentos Contábeis Públicos', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-cpub-3', name: 'Demonstrações Contábeis Aplicadas ao Setor Público (DCASP)', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
-          laws: [
-            { id: 'l-cpub-1', title: 'Lei 4.320/1964 e MCASP (STN)', articles: 'Arts. 83 a 106', link: 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm', notes: 'Ativar apenas se o edital fiscal escolhido exigir.' }
-          ]
+          topics: [{ id: 't-cpub-1', name: 'MCASP e PCASP', status: 'Não iniciado', totalQ: 0, correctQ: 0 }],
+          laws: []
         },
         {
           id: 'sub-afo',
           name: 'Administração Financeira e Orçamentária (AFO)',
           category: 'Pausada / Pós-Edital',
-          topics: [
-            { id: 't-afo-1', name: 'Princípios Orçamentários e Ciclo Orçamentário (PPA, LDO, LOA)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-afo-2', name: 'Receita e Despesa Pública (Estágios, Restos a Pagar e DEA)', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-afo-3', name: 'Créditos Adicionais e Lei de Responsabilidade Fiscal (LRF)', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
-          laws: [
-            { id: 'l-afo-1', title: 'Lei Complementar 101/2000 (LRF)', articles: 'Arts. 1º a 24, 30 a 42', link: 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm', notes: 'Pausada no pré-edital; ativar se constar no edital alvo.' }
-          ]
+          topics: [{ id: 't-afo-1', name: 'Ciclo Orçamentário e LRF', status: 'Não iniciado', totalQ: 0, correctQ: 0 }],
+          laws: []
         },
         {
           id: 'sub-econ',
           name: 'Economia e Finanças Públicas',
           category: 'Pausada / Pós-Edital',
-          topics: [
-            { id: 't-econ-1', name: 'Microeconomia: Oferta, Demanda, Elasticidade e Estruturas de Mercado', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-econ-2', name: 'Macroeconomia: Agregados, Política Fiscal, Monetária e Cambial', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-econ-3', name: 'Finanças Públicas: Funções do Estado, Bens Públicos e Tributação Ótima', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
+          topics: [{ id: 't-econ-1', name: 'Micro, Macro e Finanças Públicas', status: 'Não iniciado', totalQ: 0, correctQ: 0 }],
           laws: []
         },
         {
           id: 'sub-disc',
           name: 'Discursiva (Sem Correção)',
           category: 'Pausada / Pós-Edital',
-          topics: [
-            { id: 't-disc-1', name: 'Estrutura de Texto Dissertativo e Estudo de Caso Fiscal', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-disc-2', name: 'Treino de Redação em Direito Tributário e Legislação Estadual', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-disc-3', name: 'Treino de Redação em Auditoria, Contabilidade e AFO', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
+          topics: [{ id: 't-disc-1', name: 'Estudos de Caso e Redação Técnica', status: 'Não iniciado', totalQ: 0, correctQ: 0 }],
           laws: []
-        },
-        {
-          id: 'sub-info',
-          name: 'Informática (Curso Completo — Substituído por TI)',
-          category: 'Pausada / Pós-Edital',
-          topics: [
-            { id: 't-info-1', name: 'Sistemas Operacionais, Redes e Internet', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-info-2', name: 'Pacote Office / LibreOffice (Excel, Calc, Word)', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
-          laws: []
-        },
-        {
-          id: 'sub-civ-cadu',
-          name: 'Direito Civil (Prof. Cadu Carrilho — Curso Alternativo)',
-          category: 'Pausada / Pós-Edital',
-          topics: [
-            { id: 't-civc-1', name: 'Parte Geral: Pessoas, Domicílio e Bens', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-civc-2', name: 'Negócio Jurídico, Nulidade e Anulabilidade', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
-          laws: []
-        },
-        {
-          id: 'sub-cont-julio',
-          name: 'Contabilidade Geral e Avançada (Julio, Luciano e Silvio — Alternativo)',
-          category: 'Pausada / Pós-Edital',
-          topics: [
-            { id: 't-cj-1', name: 'Escrituração, Operações com Mercadorias e Tributos', status: 'Não iniciado', totalQ: 0, correctQ: 0 },
-            { id: 't-cj-2', name: 'Demonstrações Contábeis Obrigatórias (Lei 6.404/76)', status: 'Não iniciado', totalQ: 0, correctQ: 0 }
-          ],
-          laws: []
-      subjects: [...],
+        }
+      ],
       studySessions: [],
       exams: [],
       errorNotebook: [],
       aiReports: []
     };
 
-    // Base de Conhecimento Offline por Banca (Caso o usuário não insira chave da Gemini API)
     const OFFLINE_BANCA_PROFILES = {
       'FGV (Fundação Getulio Vargas)': {
-        perfil: 'Enunciados longos baseados em **casos práticos complexos e situações hipotéticas**. Exige interpretação profunda e aplicação da norma ao caso concreto, fugindo da mera decoreba.',
-        incidencia: 'Jurisprudência recente do STF/STJ, exceções às regras gerais, raciocínio lógico-interpretativo em Português e questões interdisciplinares em Direito Tributário e Contabilidade.',
-        pegadinhas: 'Alternativas muito parecidas onde apenas um detalhe fático muda a resposta (ex: prazo contado da ciência vs. publicação, ou exceção constitucional específica). Em Português, foge da gramática tradicional pura e cobra semântica/reescrita.',
-        dica: 'Treine resolução de provas anteriores da própria FGV cronometrando o tempo de leitura. Ao ler a lei seca, sempre pergunte: *"Como isso viraria uma historinha de caso concreto?"*'
+        perfil: 'Enunciados longos baseados em **casos práticos complexos e situações hipotéticas**. Exige interpretação profunda e aplicação da norma ao caso concreto.',
+        incidencia: 'Jurisprudência do STF/STJ, exceções constitucionais/legais e questões interdisciplinares.',
+        pegadinhas: 'Alternativas muito parecidas onde um detalhe fático ou exceção muda a resposta.',
+        dica: 'Treine provas anteriores da FGV cronometrando o tempo de leitura.'
       },
       'FCC (Fundação Carlos Chagas)': {
-        perfil: 'Forte apego à **literalidade da lei seca** combinada com casos práticos diretos e enunciados bem estruturados ("Considere que João, Auditor Fiscal...").',
-        incidencia: 'Prazos legais, competências tributárias, percentuais, classificações doutrinárias clássicas e artigos específicos do CTN, CF/88 e Leis Estaduais.',
-        pegadinhas: 'Troca de palavras-chave da lei (*"poderá"* por *"deverá"*, *"salvo"* por *"inclusive"*, *"independentemente"* por *"mediante"*).',
-        dica: 'Leia a lei seca grifando prazos, exceções e verbos de comando. Faça revisões periódicas de quadros esquemáticos comparativos.'
+        perfil: 'Forte apego à **literalidade da lei seca** combinada com casos práticos diretos.',
+        incidencia: 'Prazos legais, competências, percentuais e artigos específicos.',
+        pegadinhas: 'Troca de palavras-chave da lei (*"poderá"* por *"deverá"*, *"salvo"* por *"inclusive"*).',
+        dica: 'Leia a lei seca grifando prazos e exceções.'
       },
       'Cebraspe / CESPE': {
-        perfil: 'Modelo **Certo ou Errado** (onde uma errada anula uma certa) ou múltipla escolha densa. Cobra compreensão conceitual, doutrina e jurisprudência.',
-        incidencia: 'Conceitos fundamentais, exceções jurisprudenciais (Informativos STF/STJ) e afirmações categóricas.',
-        pegadinhas: 'Generalizações absolutas (*"sempre"*, *"nunca"*, *"unicamente"*) e itens com duas partes onde a primeira está perfeitamente correta e a segunda contém um erro sutil.',
-        dica: 'Nunca chute no escuro quando houver fator de correção. Divida cada assertiva em blocos lógicos e valide cada parte separadamente.'
+        perfil: 'Modelo **Certo ou Errado** ou múltipla escolha densa com foco conceitual e jurisprudencial.',
+        incidencia: 'Conceitos fundamentais e informativos recentes dos tribunais superiores.',
+        pegadinhas: 'Generalizações absolutas (*"sempre"*, *"nunca"*) ou itens com duas partes.',
+        dica: 'Divida cada assertiva em partes e valide cada bloco.'
       },
       'VUNESP': {
-        perfil: 'Objetiva, direta e altamente focada na **letra da lei** e em conceitos clássicos sem rodeios.',
-        incidencia: 'Dispositivos literais da Constituição, CTN e legislação específica do ente federativo.',
-        pegadinhas: 'Inversão de conceitos básicos e mistura de requisitos de institutos jurídicos parecidos (ex: isenção vs. imunidade; suspensão vs. extinção do crédito).',
-        dica: 'Foque 70% do tempo em leitura atenta da legislação seca e resolução massiva de questões anteriores da VUNESP.'
+        perfil: 'Objetiva, direta e focada na **letra da lei** e conceitos clássicos.',
+        incidencia: 'Dispositivos literais e institutos básicos.',
+        pegadinhas: 'Inversão de conceitos e mistura de institutos parecidos.',
+        dica: 'Priorize lei seca e resolução de questões anteriores da banca.'
       }
     };
 
-    // Variáveis Globais de Estado e UI
     window.appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-    window.selectedSubjectId = window.appState.subjects[0]?.id;
+    window.selectedSubjectId = window.appState.subjects[0]?.id || null;
     window.subjectPhaseFilter = 'all';
     window.errorTypeFilter = 'all';
+
     let subjectsChartInstance = null;
     let currentEditingTopic = null;
     let lastGeneratedAiReport = null;
 
-    // Variáveis do Cronômetro Principal
     let timerMode = 'stopwatch';
     let timerSeconds = 0;
-    let pomodoroInitialSeconds = 50 * 60;
+    const pomodoroInitialSeconds = 50 * 60;
     let timerInterval = null;
     let isTimerRunning = false;
 
-    // Variáveis do Simulado Cronometrado
     let simTimerInterval = null;
     let simSeconds = 0;
     let simQuestionsData = [];
 
-    // =========================================================================
-    // 1. PERSISTÊNCIA 100% ESTÁTICA VIA LOCALSTORAGE (IDEAL PARA GITHUB PAGES)
-    // =========================================================================
     function initLocalStorageApp() {
       try {
         const savedData = localStorage.getItem(STORAGE_KEY);
@@ -1501,11 +1218,15 @@
             weeklySchedule: Array.isArray(data.weeklySchedule) && data.weeklySchedule.length === 7
               ? data.weeklySchedule
               : JSON.parse(JSON.stringify(DEFAULT_WEEKLY_SCHEDULE)),
-            subjects: Array.isArray(data.subjects) ? data.subjects : DEFAULT_STATE.subjects,
+            subjects: Array.isArray(data.subjects) && data.subjects.length > 0
+              ? data.subjects
+              : JSON.parse(JSON.stringify(DEFAULT_STATE.subjects)),
             studySessions: Array.isArray(data.studySessions) ? data.studySessions : [],
             exams: Array.isArray(data.exams) ? data.exams : [],
             errorNotebook: Array.isArray(data.errorNotebook) ? data.errorNotebook : [],
-            aiReports: Array.isArray(data.aiReports) ? data.aiReports : []
+            aiReports: Array.isArray(data.aiReports) ? data.aiReports : [],
+            cycle: data.cycle,
+            cycleSetup: data.cycleSetup
           };
           if (!window.appState.subjects.find(s => s.id === window.selectedSubjectId)) {
             window.selectedSubjectId = window.appState.subjects[0]?.id || null;
@@ -1514,20 +1235,19 @@
           saveStateToStorage();
         }
 
-        // Carrega chave opcional da Gemini API se já salva pelo usuário
         const savedKey = localStorage.getItem(API_KEY_STORAGE);
         if (savedKey) {
           const keyInput = document.getElementById('gemini-api-key-input');
           if (keyInput) keyInput.value = savedKey;
         }
       } catch (err) {
-        console.error('Erro ao carregar dados do navegador:', err);
+        console.error('Erro ao inicializar dados:', err);
+        window.appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
       renderAll();
     }
 
     function saveStateToStorage() {
-      renderAll();
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(window.appState));
         const statusEl = document.getElementById('sync-status-text');
@@ -1536,25 +1256,22 @@
           setTimeout(() => { statusEl.textContent = 'Salvo no Navegador'; }, 1500);
         }
       } catch (err) {
-        console.error('Erro ao salvar no localStorage:', err);
-        showToast('Erro ao salvar no armazenamento local do navegador.', 'error');
+        console.error('Erro ao salvar:', err);
       }
+      renderAll();
     }
 
     window.saveGeminiApiKey = function(keyVal, notify = false) {
       const cleaned = (keyVal || '').trim();
       if (cleaned) {
         localStorage.setItem(API_KEY_STORAGE, cleaned);
-        if (notify) showToast('Chave da Gemini API salva localmente no seu navegador!', 'success');
+        if (notify) showToast('Chave da Gemini API salva localmente!', 'success');
       } else {
         localStorage.removeItem(API_KEY_STORAGE);
         if (notify) showToast('Chave removida. Modo Guia Offline ativado.', 'success');
       }
     };
 
-    // =========================================================================
-    // 2. UTILITÁRIOS DE UI, NAVEGAÇÃO, FORMATAÇÃO E NOTIFICAÇÕES
-    // =========================================================================
     window.navigateTo = function(viewId) {
       document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
       const target = document.getElementById(`view-${viewId}`);
@@ -1571,20 +1288,18 @@
       });
 
       const sidebar = document.getElementById('sidebar');
-      if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 768) {
+      if (sidebar && !sidebar.classList.contains('-translate-x-full') && window.innerWidth < 768) {
         toggleMobileMenu();
       }
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     };
 
     window.toggleMobileMenu = function() {
       const sidebar = document.getElementById('sidebar');
       const overlay = document.getElementById('sidebar-overlay');
-      sidebar.classList.toggle('-translate-x-full');
-      overlay.classList.toggle('hidden');
+      if (sidebar) sidebar.classList.toggle('-translate-x-full');
+      if (overlay) overlay.classList.toggle('hidden');
     };
-
-    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
 
     window.closeModal = function(modalId) {
       const m = document.getElementById(modalId);
@@ -1596,15 +1311,16 @@
 
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
+      if (!container) return;
       const toast = document.createElement('div');
       const bgClass = type === 'error' ? 'bg-bordeaux-700' : 'bg-emerald-900';
       toast.className = `${bgClass} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5 pointer-events-auto border border-white/10 transition-all duration-300`;
-      toast.innerHTML = `<span>${message}</span>`;
+      toast.textContent = message;
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';
         setTimeout(() => toast.remove(), 300);
-      }, 3200);
+      }, 3000);
     }
 
     function askConfirm(title, message, onConfirm) {
@@ -1640,9 +1356,6 @@
       return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
     }
 
-    // =========================================================================
-    // 3. DASHBOARD, KPIs & GRÁFICOS
-    // =========================================================================
     function renderDashboard() {
       const sessions = window.appState.studySessions || [];
       const subjects = window.appState.subjects || [];
@@ -1659,10 +1372,10 @@
       monday.setHours(0, 0, 0, 0);
 
       const weekMinutes = sessions
-        .filter(s => new Date(s.date + 'T00:00:00') >= monday)
+        .filter(s => new Date((s.date || '2026-01-01') + 'T00:00:00') >= monday)
         .reduce((acc, s) => acc + (Number(s.minutes) || 0), 0);
 
-      const goalHours = Number(window.appState.weeklyGoalHours) || 24;
+      const goalHours = Number(window.appState.weeklyGoalHours) || 20.5;
       const weekPct = Math.min(100, Math.round((weekMinutes / (goalHours * 60)) * 100));
       document.getElementById('kpi-week-hours').textContent = formatMinutesToHM(weekMinutes);
       document.getElementById('kpi-week-goal-label').textContent = `de ${goalHours}h (${weekPct}%)`;
@@ -1691,45 +1404,49 @@
       document.getElementById('kpi-laws-count').textContent = `${totalLaws} leis/súmulas mapeadas`;
 
       const timerSelect = document.getElementById('timer-subject-select');
-      const currentVal = timerSelect.value;
-      const activeSubjects = subjects.filter(s => s.category !== 'Pausada / Pós-Edital');
-      const pausedSubjects = subjects.filter(s => s.category === 'Pausada / Pós-Edital');
-      timerSelect.innerHTML = `
-        <optgroup label="1. Ciclo Básico & 2. Segunda Onda (Ativas)">
-          ${activeSubjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
-        </optgroup>
-        ${pausedSubjects.length > 0 ? `
-        <optgroup label="3. Pausadas / Pós-Edital">
-          ${pausedSubjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
-        </optgroup>` : ''}
-      `;
-      if (currentVal && subjects.some(s => s.id === currentVal)) {
-        timerSelect.value = currentVal;
+      if (timerSelect) {
+        const currentVal = timerSelect.value;
+        const activeSubjects = subjects.filter(s => s.category !== 'Pausada / Pós-Edital');
+        const pausedSubjects = subjects.filter(s => s.category === 'Pausada / Pós-Edital');
+        timerSelect.innerHTML = `
+          <optgroup label="1. Ciclo Básico & 2. Segunda Onda (Ativas)">
+            ${activeSubjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+          </optgroup>
+          ${pausedSubjects.length > 0 ? `
+          <optgroup label="3. Pausadas / Pós-Edital">
+            ${pausedSubjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}
+          </optgroup>` : ''}
+        `;
+        if (currentVal && subjects.some(s => s.id === currentVal)) {
+          timerSelect.value = currentVal;
+        }
+        updateTimerSubject();
       }
-      updateTimerSubject();
 
       const tbody = document.getElementById('recent-sessions-tbody');
-      if (sessions.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Nenhuma sessão registrada ainda. Inicie o cronômetro acima!</td></tr>`;
-      } else {
-        tbody.innerHTML = sessions.slice(0, 10).map(sess => {
-          const sub = subjects.find(s => s.id === sess.subjectId);
-          const subName = sub ? sub.name : 'Matéria removida';
-          const dateFormatted = sess.date ? sess.date.split('-').reverse().join('/') : '-';
-          return `
-            <tr class="hover:bg-cream-50/80 transition">
-              <td class="py-3.5 px-5 text-slate-600 font-medium">${dateFormatted}</td>
-              <td class="py-3.5 px-5 font-semibold text-navy-900">${subName}</td>
-              <td class="py-3.5 px-5 text-slate-600 max-w-xs truncate">${sess.note || '-'}</td>
-              <td class="py-3.5 px-5"><span class="px-2.5 py-1 rounded-lg bg-emerald-900/10 text-emerald-850 font-bold text-xs">${formatMinutesToHM(sess.minutes)}</span></td>
-              <td class="py-3.5 px-5 text-right">
-                <button onclick="deleteSession('${sess.id}')" class="text-slate-400 hover:text-bordeaux-700 p-1.5 rounded-lg transition" title="Excluir registro">
-                  <i data-lucide="trash-2" class="w-4 h-4"></i>
-                </button>
-              </td>
-            </tr>
-          `;
-        }).join('');
+      if (tbody) {
+        if (sessions.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-slate-400">Nenhuma sessão registrada ainda. Inicie o cronômetro acima!</td></tr>`;
+        } else {
+          tbody.innerHTML = sessions.slice(0, 10).map(sess => {
+            const sub = subjects.find(s => s.id === sess.subjectId);
+            const subName = sub ? sub.name : 'Matéria removida';
+            const dateFormatted = sess.date ? sess.date.split('-').reverse().join('/') : '-';
+            return `
+              <tr class="hover:bg-cream-50/80 transition">
+                <td class="py-3.5 px-5 text-slate-600 font-medium">${dateFormatted}</td>
+                <td class="py-3.5 px-5 font-semibold text-navy-900">${subName}</td>
+                <td class="py-3.5 px-5 text-slate-600 max-w-xs truncate">${sess.note || '-'}</td>
+                <td class="py-3.5 px-5"><span class="px-2.5 py-1 rounded-lg bg-emerald-900/10 text-emerald-850 font-bold text-xs">${formatMinutesToHM(sess.minutes)}</span></td>
+                <td class="py-3.5 px-5 text-right">
+                  <button type="button" onclick="deleteSession('${sess.id}')" class="text-slate-400 hover:text-bordeaux-700 p-1.5 rounded-lg transition" title="Excluir registro">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
       }
 
       renderSubjectsChart(subjects, sessions);
@@ -1746,7 +1463,7 @@
       );
 
       const labels = visibleSubjects.map(s =>
-        s.name.length > 26 ? s.name.slice(0, 24) + '…' : s.name
+        s.name.length > 24 ? s.name.slice(0, 22) + '…' : s.name
       );
       const dataHours = visibleSubjects.map(sub => {
         const mins = sessions
@@ -1759,8 +1476,6 @@
         subjectsChartInstance.destroy();
       }
 
-      // Paleta harmônica inspirada na psicologia das cores:
-      // Verde-esmeralda (foco), Coral-âmbar (energia/motivação) e Azul-petróleo suave (clareza mental)
       const palette = ['#1D4E3E', '#D96B38', '#2B6CB0', '#C48A1A', '#2E7D6B'];
       const barColors = visibleSubjects.map((_, idx) => palette[idx % palette.length]);
 
@@ -1780,9 +1495,7 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false }
-          },
+          plugins: { legend: { display: false } },
           scales: {
             y: {
               beginAtZero: true,
@@ -1798,9 +1511,6 @@
       });
     }
 
-    // =========================================================================
-    // 3.4 CRONÔMETRO LÍQUIDO, POMODORO & LANÇAMENTO MANUAL DE HORAS
-    // =========================================================================
     function syncTimerDisplays() {
       const displaySec = timerMode === 'pomodoro'
         ? Math.max(0, pomodoroInitialSeconds - timerSeconds)
@@ -1865,7 +1575,7 @@
         syncTimerDisplays();
         if (timerMode === 'pomodoro' && timerSeconds >= pomodoroInitialSeconds) {
           pauseTimer();
-          showToast('Ciclo Pomodoro de 50 minutos concluído! Clique em Salvar.', 'success');
+          showToast('Ciclo Pomodoro de 50 minutos concluído!', 'success');
         }
       }, 1000);
       syncTimerDisplays();
@@ -1882,12 +1592,11 @@
 
     window.saveTimerSession = function() {
       pauseTimer();
-      const minutes = Math.max(1, Math.round(timerSeconds / 60));
-      if (timerSeconds < 10) {
-        showToast('Estude pelo menos alguns segundos antes de salvar a sessão.', 'error');
+      if (timerSeconds < 1) {
+        showToast('Inicie o cronômetro antes de salvar.', 'error');
         return;
       }
-
+      const minutes = Math.max(1, Math.round(timerSeconds / 60));
       const subjectId = document.getElementById('timer-subject-select').value;
       const note = document.getElementById('timer-note-input').value.trim();
       const todayISO = new Date().toISOString().split('T')[0];
@@ -1963,11 +1672,11 @@
 
     window.editWeeklyGoal = function() {
       const current = Number(window.appState.weeklyGoalHours) || 20.5;
-      const input = prompt('Defina sua meta semanal de horas líquidas (ex: 20.5 para 20h30):', String(current));
+      const input = prompt('Defina sua meta semanal de horas líquidas (ex: 20.5):', String(current));
       if (input === null) return;
       const parsed = Number(String(input).replace(',', '.'));
       if (isNaN(parsed) || parsed <= 0 || parsed > 120) {
-        showToast('Digite um número válido de horas (entre 1 e 120).', 'error');
+        showToast('Digite um número válido de horas.', 'error');
         return;
       }
       window.appState.weeklyGoalHours = parsed;
@@ -1975,9 +1684,6 @@
       showToast(`Meta semanal atualizada para ${parsed}h!`, 'success');
     };
 
-    // =========================================================================
-    // 3.4B MATÉRIAS, EDITAL VERTICALIZADO & LEIS
-    // =========================================================================
     window.setSubjectPhaseFilter = function(phase) {
       window.subjectPhaseFilter = phase;
       document.querySelectorAll('.phase-filter-btn').forEach(btn => {
@@ -2014,7 +1720,7 @@
         lawsContent.classList.add('hidden');
         topicsContent.classList.remove('hidden');
       }
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     };
 
     window.openAddSubjectModal = function() {
@@ -2055,7 +1761,7 @@
     window.deleteSubject = function(subjectId) {
       const sub = window.appState.subjects.find(s => s.id === subjectId);
       if (!sub) return;
-      askConfirm('Excluir Matéria', `Deseja realmente excluir "${sub.name}" e seus tópicos cadastrados?`, () => {
+      askConfirm('Excluir Matéria', `Deseja realmente excluir "${sub.name}"?`, () => {
         window.appState.subjects = window.appState.subjects.filter(s => s.id !== subjectId);
         if (window.selectedSubjectId === subjectId) {
           window.selectedSubjectId = window.appState.subjects[0]?.id || null;
@@ -2122,7 +1828,7 @@
       const addTotal = Number(document.getElementById('q-add-total').value) || 0;
       const addCorrect = Number(document.getElementById('q-add-correct').value) || 0;
       if (addCorrect > addTotal) {
-        showToast('Acertos não podem ser maiores que o total de questões.', 'error');
+        showToast('Acertos não podem ser maiores que o total.', 'error');
         return;
       }
 
@@ -2151,13 +1857,7 @@
       if (!title) return;
 
       sub.laws = sub.laws || [];
-      sub.laws.unshift({
-        id: 'l-' + Date.now(),
-        title,
-        articles,
-        link,
-        notes
-      });
+      sub.laws.unshift({ id: 'l-' + Date.now(), title, articles, link, notes });
 
       document.getElementById('new-law-title').value = '';
       document.getElementById('new-law-articles').value = '';
@@ -2180,14 +1880,11 @@
       const subjects = window.appState.subjects || [];
       const sessions = window.appState.studySessions || [];
 
-      const filterBtnAll = document.querySelector('.phase-filter-btn[data-phase-filter="all"]');
-      if (filterBtnAll) {
-        filterBtnAll.textContent = `Todas (${subjects.length})`;
-      }
-
       const filtered = window.subjectPhaseFilter === 'all'
         ? subjects
         : subjects.filter(s => s.category === window.subjectPhaseFilter);
+
+      if (!grid) return;
 
       if (filtered.length === 0) {
         grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-cream-200 text-center text-slate-500 text-sm">Nenhuma matéria nesta fase.</div>`;
@@ -2232,8 +1929,8 @@
 
       const detailPanel = document.getElementById('subject-detail-panel');
       const activeSub = subjects.find(s => s.id === window.selectedSubjectId) || filtered[0] || subjects[0];
-      if (!activeSub) {
-        detailPanel.classList.add('hidden');
+      if (!activeSub || !detailPanel) {
+        if (detailPanel) detailPanel.classList.add('hidden');
         return;
       }
       window.selectedSubjectId = activeSub.id;
@@ -2251,7 +1948,7 @@
       const topicsTbody = document.getElementById('subject-topics-tbody');
       const topics = activeSub.topics || [];
       if (topics.length === 0) {
-        topicsTbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">Nenhum assunto cadastrado ainda. Adicione acima!</td></tr>`;
+        topicsTbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-400">Nenhum assunto cadastrado ainda.</td></tr>`;
       } else {
         topicsTbody.innerHTML = topics.map(t => {
           const tQ = Number(t.totalQ) || 0;
@@ -2269,13 +1966,13 @@
                 </select>
               </td>
               <td class="py-3 px-4 text-center">
-                <button onclick="openTopicQuestionsModal('${t.id}')" class="px-2.5 py-1 rounded-lg bg-cream-100 hover:bg-terracotta-500 hover:text-white text-xs font-bold text-navy-900 transition">
+                <button type="button" onclick="openTopicQuestionsModal('${t.id}')" class="px-2.5 py-1 rounded-lg bg-cream-100 hover:bg-terracotta-500 hover:text-white text-xs font-bold text-navy-900 transition">
                   ${cQ} / ${tQ} (+Q)
                 </button>
               </td>
               <td class="py-3 px-4 text-center font-bold text-xs ${accPct >= 75 ? 'text-emerald-850' : 'text-slate-600'}">${tQ > 0 ? accPct + '%' : '-'}</td>
               <td class="py-3 px-4 text-right">
-                <button onclick="deleteTopicFromSubject('${t.id}')" class="text-slate-400 hover:text-bordeaux-700 p-1.5 rounded-lg transition" title="Excluir assunto">
+                <button type="button" onclick="deleteTopicFromSubject('${t.id}')" class="text-slate-400 hover:text-bordeaux-700 p-1.5 rounded-lg transition" title="Excluir assunto">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
               </td>
@@ -2287,14 +1984,14 @@
       const lawsList = document.getElementById('subject-laws-list');
       const laws = activeSub.laws || [];
       if (laws.length === 0) {
-        lawsList.innerHTML = `<div class="col-span-full py-6 text-center text-slate-400 text-sm">Nenhuma lei ou súmula cadastrada nesta matéria ainda.</div>`;
+        lawsList.innerHTML = `<div class="col-span-full py-6 text-center text-slate-400 text-sm">Nenhuma lei ou súmula cadastrada nesta matéria.</div>`;
       } else {
         lawsList.innerHTML = laws.map(l => `
           <div class="p-4 rounded-xl bg-cream-50 border border-cream-200 flex flex-col justify-between gap-2">
             <div>
               <div class="flex items-start justify-between gap-2">
                 <h4 class="font-bold text-navy-900 text-sm">${l.title}</h4>
-                <button onclick="deleteLawFromSubject('${l.id}')" class="text-slate-400 hover:text-bordeaux-700 p-1 rounded" title="Excluir norma">
+                <button type="button" onclick="deleteLawFromSubject('${l.id}')" class="text-slate-400 hover:text-bordeaux-700 p-1 rounded" title="Excluir norma">
                   <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 </button>
               </div>
@@ -2315,7 +2012,7 @@
       if (exams.length === 0) {
         container.innerHTML = `
           <div class="col-span-full bg-white p-8 rounded-2xl border border-cream-200 text-center text-slate-500 text-sm">
-            Nenhuma prova ou simulado registrado ainda. Clique em <strong>Iniciar Simulado Cronometrado</strong> ou <strong>Registrar Prova Realizada</strong>.
+            Nenhuma prova ou simulado registrado ainda.
           </div>
         `;
         return;
@@ -2328,7 +2025,7 @@
             <div>
               <div class="flex items-center justify-between gap-2 mb-1.5">
                 <span class="px-2.5 py-0.5 rounded-full bg-emerald-900/10 text-emerald-900 text-xs font-bold">${ex.banca} • ${ex.year}</span>
-                <button onclick="deleteExam('${ex.id}')" class="text-slate-400 hover:text-bordeaux-700 p-1 rounded" title="Excluir prova">
+                <button type="button" onclick="deleteExam('${ex.id}')" class="text-slate-400 hover:text-bordeaux-700 p-1 rounded" title="Excluir prova">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
               </div>
@@ -2344,9 +2041,6 @@
       }).join('');
     }
 
-    // =========================================================================
-    // 3.5 GRADE DE HORÁRIOS SEMANAIS (20H30)
-    // =========================================================================
     function matchSubjectIdFromBlockText(blockText) {
       const lower = (blockText || '').toLowerCase();
       const subjects = window.appState.subjects || [];
@@ -2389,7 +2083,7 @@
     };
 
     window.resetDefaultSchedule = function() {
-      askConfirm('Restaurar Grade Padrão', 'Deseja voltar os horários semanais para a configuração original de 20h30?', () => {
+      askConfirm('Restaurar Grade Padrão', 'Deseja voltar os horários semanais para 20h30?', () => {
         window.appState.weeklySchedule = JSON.parse(JSON.stringify(DEFAULT_WEEKLY_SCHEDULE));
         saveStateToStorage();
         showToast('Grade semanal restaurada!', 'success');
@@ -2402,8 +2096,8 @@
       const todayDow = new Date().getDay();
       const schedule = window.appState.weeklySchedule || DEFAULT_WEEKLY_SCHEDULE;
       const todayRow = schedule.find(r => r.dayIndex === todayDow) || schedule[0];
-
       const blocks = [todayRow.block1, todayRow.block2, todayRow.block3].filter(b => b && b !== '—');
+
       banner.innerHTML = `
         <div class="space-y-1">
           <div class="flex items-center gap-2">
@@ -2412,13 +2106,13 @@
           </div>
           <div class="flex flex-wrap items-center gap-2 pt-1">
             ${blocks.map((b, i) => `
-              <button onclick="startBlockInTimer('${b.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-cream-50 hover:bg-terracotta-500 hover:text-white border border-cream-200 text-xs font-semibold text-navy-900 transition flex items-center gap-1.5" title="Carregar no cronômetro">
+              <button type="button" onclick="startBlockInTimer('${b.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-xl bg-cream-50 hover:bg-terracotta-500 hover:text-white border border-cream-200 text-xs font-semibold text-navy-900 transition flex items-center gap-1.5">
                 <span class="text-[10px] font-bold opacity-70">B${i + 1}:</span> ${b}
               </button>
             `).join('')}
           </div>
         </div>
-        <button onclick="navigateTo('schedule')" class="px-4 py-2 rounded-xl bg-emerald-850 hover:bg-emerald-900 text-white text-xs font-semibold transition flex items-center gap-1.5 self-start md:self-center whitespace-nowrap">
+        <button type="button" onclick="navigateTo('schedule')" class="px-4 py-2 rounded-xl bg-emerald-850 hover:bg-emerald-900 text-white text-xs font-semibold transition flex items-center gap-1.5 self-start md:self-center whitespace-nowrap">
           <i data-lucide="calendar-clock" class="w-4 h-4 text-terracotta-500"></i> Ver Grade Completa
         </button>
       `;
@@ -2435,17 +2129,17 @@
         if (empty) {
           return `
             <td class="py-3.5 px-5 text-slate-400">
-              <button onclick="editScheduleCell(${rowIdx}, '${field}')" class="hover:text-navy-900 px-2 py-1 rounded-lg hover:bg-cream-100 transition text-xs">—</button>
+              <button type="button" onclick="editScheduleCell(${rowIdx}, '${field}')" class="hover:text-navy-900 px-2 py-1 rounded-lg hover:bg-cream-100 transition text-xs">—</button>
             </td>
           `;
         }
         return `
           <td class="py-3.5 px-5">
             <div class="inline-flex items-center gap-1.5 group">
-              <button onclick="startBlockInTimer('${val.replace(/'/g, "\\'")}')" class="text-left px-3 py-1.5 rounded-xl ${isToday ? 'bg-emerald-900 text-white hover:bg-terracotta-500' : 'bg-cream-50 text-navy-900 hover:bg-terracotta-500 hover:text-white'} border border-cream-200 text-xs font-semibold transition shadow-2xs" title="Clique para iniciar no cronômetro">
+              <button type="button" onclick="startBlockInTimer('${val.replace(/'/g, "\\'")}')" class="text-left px-3 py-1.5 rounded-xl ${isToday ? 'bg-emerald-900 text-white hover:bg-terracotta-500' : 'bg-cream-50 text-navy-900 hover:bg-terracotta-500 hover:text-white'} border border-cream-200 text-xs font-semibold transition shadow-2xs">
                 ${val}
               </button>
-              <button onclick="editScheduleCell(${rowIdx}, '${field}')" class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-terracotta-600 p-1 rounded transition" title="Editar bloco">
+              <button type="button" onclick="editScheduleCell(${rowIdx}, '${field}')" class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-terracotta-600 p-1 rounded transition" title="Editar bloco">
                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
               </button>
             </div>
@@ -2467,7 +2161,7 @@
             ${renderCell(idx, 'block2', row.block2, isToday)}
             ${renderCell(idx, 'block3', row.block3, isToday)}
             <td class="py-3.5 px-5 text-right whitespace-nowrap">
-              <button onclick="editScheduleCell(${idx}, 'load')" class="px-2.5 py-1 rounded-lg bg-emerald-900/10 text-emerald-900 font-extrabold text-xs hover:bg-emerald-900/20 transition">
+              <button type="button" onclick="editScheduleCell(${idx}, 'load')" class="px-2.5 py-1 rounded-lg bg-emerald-900/10 text-emerald-900 font-extrabold text-xs hover:bg-emerald-900/20 transition">
                 ${row.load}
               </button>
             </td>
@@ -2482,7 +2176,7 @@
       m.classList.add('flex');
     };
 
-    window.submitRegisterExam = async function(e) {
+    window.submitRegisterExam = function(e) {
       e.preventDefault();
       const name = document.getElementById('exam-name').value.trim();
       const banca = document.getElementById('exam-banca').value;
@@ -2507,16 +2201,13 @@
     };
 
     window.deleteExam = function(examId) {
-      askConfirm('Excluir Prova', 'Remover este registro do seu histórico de simulados?', async () => {
+      askConfirm('Excluir Prova', 'Remover este registro do histórico?', () => {
         window.appState.exams = window.appState.exams.filter(e => e.id !== examId);
         saveStateToStorage();
         showToast('Prova removida.', 'success');
       });
     };
 
-    // =========================================================================
-    // 3.6 CADERNO DE ERROS & QUESTÕES ACERTADAS NO CHUTE
-    // =========================================================================
     window.openAddErrorModal = function() {
       const sel = document.getElementById('err-entry-subject');
       sel.innerHTML = (window.appState.subjects || [])
@@ -2560,15 +2251,16 @@
       const reason = document.getElementById('err-entry-reason').value.trim();
 
       if (!correctAnswer || !reason) {
-        showToast('Preencha a resposta correta e o motivo/observação.', 'error');
+        showToast('Preencha a resposta correta e o motivo.', 'error');
         return;
       }
 
       window.appState.errorNotebook = window.appState.errorNotebook || [];
       window.appState.errorNotebook.unshift({
         id: 'err-' + Date.now(),
-        entryType, // 'wrong_unknown' | 'guessed_right'
+        entryType,
         subjectId,
+        cycle: Number(document.getElementById('err-entry-cycle').value) || null,
         topic,
         markedAnswer: entryType === 'guessed_right' ? (markedAnswer || `${correctAnswer} (no chute)`) : (markedAnswer || 'Não informada'),
         correctAnswer,
@@ -2581,12 +2273,7 @@
 
       closeModal('modal-error-entry');
       saveStateToStorage();
-      showToast(
-        entryType === 'guessed_right'
-          ? 'Questão acertada no chute salva para consolidação!'
-          : 'Erro registrado no Caderno de Erros!',
-        'success'
-      );
+      showToast('Registro salvo no Caderno de Erros & Chutes!', 'success');
     };
 
     window.setErrorTypeFilter = function(filterType) {
@@ -2606,14 +2293,14 @@
       if (!item) return;
       item.reviewed = !item.reviewed;
       saveStateToStorage();
-      showToast(item.reviewed ? 'Marcada como revisada!' : 'Marcada como pendente de revisão.', 'success');
+      showToast(item.reviewed ? 'Marcada como revisada!' : 'Marcada como pendente.', 'success');
     };
 
     window.deleteErrorEntry = function(entryId) {
-      askConfirm('Excluir Registro', 'Deseja remover esta questão do Caderno de Erros & Chutes?', () => {
+      askConfirm('Excluir Registro', 'Deseja remover esta questão do caderno?', () => {
         window.appState.errorNotebook = (window.appState.errorNotebook || []).filter(i => i.id !== entryId);
         saveStateToStorage();
-        showToast('Registro removido do caderno.', 'success');
+        showToast('Registro removido.', 'success');
       });
     };
 
@@ -2625,13 +2312,9 @@
       const entries = window.appState.errorNotebook || [];
       const subjects = window.appState.subjects || [];
 
-      const wrongCount = entries.filter(e => e.entryType === 'wrong_unknown').length;
-      const guessCount = entries.filter(e => e.entryType === 'guessed_right').length;
-      const pendingCount = entries.filter(e => !e.reviewed).length;
-
-      document.getElementById('error-nb-count-wrong').textContent = String(wrongCount);
-      document.getElementById('error-nb-count-guess').textContent = String(guessCount);
-      document.getElementById('error-nb-count-pending').textContent = String(pendingCount);
+      document.getElementById('error-nb-count-wrong').textContent = String(entries.filter(e => e.entryType === 'wrong_unknown').length);
+      document.getElementById('error-nb-count-guess').textContent = String(entries.filter(e => e.entryType === 'guessed_right').length);
+      document.getElementById('error-nb-count-pending').textContent = String(entries.filter(e => !e.reviewed).length);
 
       const prevSubFilter = subjectSelect.value || 'all';
       subjectSelect.innerHTML = `<option value="all">Todas as matérias</option>` +
@@ -2647,11 +2330,7 @@
       });
 
       if (filtered.length === 0) {
-        listEl.innerHTML = `
-          <div class="col-span-full bg-white p-8 rounded-2xl border border-cream-200 text-center text-slate-500 text-sm">
-            Nenhuma questão encontrada neste filtro. Clique em <strong>Nova Questão no Caderno</strong> para anotar erros por falta de conhecimento ou acertos no chute.
-          </div>
-        `;
+        listEl.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-cream-200 text-center text-slate-500 text-sm">Nenhuma questão encontrada neste filtro.</div>`;
         return;
       }
 
@@ -2673,7 +2352,7 @@
                   ${item.banca ? `<span class="px-2 py-0.5 rounded-full bg-cream-100 text-slate-700 text-[11px] font-semibold">${item.banca}</span>` : ''}
                   ${item.reviewed ? `<span class="px-2 py-0.5 rounded-full bg-emerald-900/10 text-emerald-900 text-[11px] font-bold">Revisada</span>` : ''}
                 </div>
-                <button onclick="deleteErrorEntry('${item.id}')" class="text-slate-400 hover:text-bordeaux-700 p-1 rounded" title="Excluir registro">
+                <button type="button" onclick="deleteErrorEntry('${item.id}')" class="text-slate-400 hover:text-bordeaux-700 p-1 rounded" title="Excluir registro">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
               </div>
@@ -2708,7 +2387,7 @@
 
             <div class="pt-3 border-t border-cream-100 flex items-center justify-between text-xs">
               <span class="text-slate-400">${item.createdAt ? item.createdAt.split('-').reverse().join('/') : ''}</span>
-              <button onclick="toggleErrorReviewed('${item.id}')" class="px-3 py-1.5 rounded-xl font-bold transition ${item.reviewed ? 'bg-cream-100 text-slate-700 hover:bg-cream-200' : 'bg-emerald-850 text-white hover:bg-emerald-900'}">
+              <button type="button" onclick="toggleErrorReviewed('${item.id}')" class="px-3 py-1.5 rounded-xl font-bold transition ${item.reviewed ? 'bg-cream-100 text-slate-700 hover:bg-cream-200' : 'bg-emerald-850 text-white hover:bg-emerald-900'}">
                 ${item.reviewed ? 'Desmarcar Revisão' : 'Marcar como Revisada'}
               </button>
             </div>
@@ -2717,7 +2396,6 @@
       }).join('');
     }
 
-    // Modo Simulado Cronometrado Interativo
     window.openSimulatorModal = function() {
       document.getElementById('sim-setup-step').classList.remove('hidden');
       document.getElementById('sim-active-step').classList.add('hidden');
@@ -2789,7 +2467,7 @@
       document.getElementById('sim-live-score').textContent = `Corrigidas: ${correct} acertos de ${answeredWithKey.length} gabaritadas`;
     }
 
-    window.finishAndSaveSimulator = async function() {
+    window.finishAndSaveSimulator = function() {
       clearInterval(simTimerInterval);
       const title = document.getElementById('sim-title').value.trim() || 'Simulado Cronometrado';
       const banca = document.getElementById('sim-banca').value;
@@ -2812,9 +2490,6 @@
       showToast(`Simulado salvo! Desempenho: ${correctQ}/${totalQ}`, 'success');
     };
 
-    // =========================================================================
-    // 7. ANALISADOR DE BANCA & TENDÊNCIAS (GEMINI API OU GUIA OFFLINE)
-    // =========================================================================
     function generateOfflineBancaMarkdown(banca, topic, mode) {
       const matchedKey = Object.keys(OFFLINE_BANCA_PROFILES).find(k => banca.includes(k.split(' ')[0])) || 'FGV (Fundação Getulio Vargas)';
       const info = OFFLINE_BANCA_PROFILES[matchedKey];
@@ -2823,32 +2498,27 @@
       if (mode === 'profile') {
         return `
 ## Raio-X Estratégico Offline: ${banca}
-> **Modo Offline Ativo:** Para análises personalizadas sobre questões específicas coladas acima, insira sua chave gratuita do Google AI Studio no campo acima.
+> **Modo Offline Ativo:** Insira uma chave Gemini acima para análises personalizadas sobre questões coladas.
 
-### 1. Perfil Psicológico e Técnico (${matchedKey})
+### 1. Perfil da Banca (${matchedKey})
 ${info.perfil}
 
-### 2. Incidência e Foco em "${subjectLabel}"
+### 2. Incidência em "${subjectLabel}"
 ${info.incidencia}
 
-### 3. Pegadinhas Clássicas e Distratores
+### 3. Pegadinhas Clássicas
 ${info.pegadinhas}
 
-### 4. Estratégia de Revisão Recomendada
+### 4. Estratégia de Revisão
 ${info.dica}
         `;
-      } else {
-        return `
-## Roteiro de Treino Estilo ${banca} — ${subjectLabel}
-> **Modo Offline Ativo:** Cole sua chave gratuita da API do Gemini no campo acima para gerar questões inéditas exclusivas sob medida para este assunto.
-
-### Checklist de Autoavaliação para Questões da ${matchedKey}
-1. **Identifique o Comando:** Verifique se a banca pede a *regra geral* ou a *exceção constitucional/legal*.
-2. **Atenção aos Termos Restritivos:** Sublinhe palavras como *exclusivamente, salvo, independentemente, vedado*.
-3. **Padrão de Cobrança:** ${info.perfil}
-4. **Revisão Ativa:** Pegue 10 questões recentes da **${banca}** sobre **${subjectLabel}** e anote no cadastro de Leis/Súmulas do AprovaFiscal cada artigo que fundamentou o gabarito.
-        `;
       }
+      return `
+## Roteiro de Treino Estilo ${banca} — ${subjectLabel}
+1. **Identifique o Comando:** Regra geral ou exceção?
+2. **Atenção aos Termos Restritivos:** *Exclusivamente, salvo, independentemente, vedado*.
+3. **Padrão da Banca:** ${info.perfil}
+      `;
     }
 
     window.runBancaAnalysis = async function(mode) {
@@ -2862,13 +2532,12 @@ ${info.dica}
       const resultContent = document.getElementById('ai-result-content');
       const saveBtn = document.getElementById('btn-save-ai-report');
 
-      // Se não houver chave API cadastrada, entrega o Guia Estratégico Offline imediatamente
       if (!userApiKey) {
         const offlineMd = generateOfflineBancaMarkdown(banca, topic, mode);
         emptyState.classList.add('hidden');
         loadingState.classList.add('hidden');
         resultContent.classList.remove('hidden');
-        resultContent.innerHTML = marked.parse(offlineMd);
+        resultContent.innerHTML = window.marked ? marked.parse(offlineMd) : offlineMd;
         saveBtn.classList.remove('hidden');
 
         lastGeneratedAiReport = {
@@ -2879,12 +2548,12 @@ ${info.dica}
           date: new Date().toLocaleDateString('pt-BR'),
           content: offlineMd
         };
-        showToast('Guia offline da banca gerado! (Adicione uma chave Gemini para IA avançada)', 'success');
+        showToast('Guia da banca gerado!', 'success');
         return;
       }
 
       if (!topic && !contextText) {
-        showToast('Informe a matéria/assunto ou cole questões para a IA analisar.', 'error');
+        showToast('Informe o assunto ou cole questões.', 'error');
         return;
       }
 
@@ -2893,96 +2562,54 @@ ${info.dica}
       saveBtn.classList.add('hidden');
       loadingState.classList.remove('hidden');
 
-      const systemPrompt = `Você é um Mentor Sênior especialista em Concursos Públicos da Área Fiscal (Auditor Fiscal da Receita Federal e SEFAZ Estaduais) e profundo conhecedor do perfil das bancas examinadoras brasileiras (FGV, FCC, Cebraspe, VUNESP, etc.).
-Responda sempre em Português do Brasil claro, estratégico, bem estruturado em Markdown, focado em alta performance para aprovação.`;
-
-      let userPrompt = '';
-      if (mode === 'profile') {
-        userPrompt = `Faça um Raio-X Estratégico completo sobre como a banca **${banca}** cobra o tema: **${topic || 'Assunto enviado no contexto'}**.
-${contextText ? `\nConsidere também estas questões/trecho do edital fornecidos pelo aluno:\n"""\n${contextText}\n"""\n` : ''}
-Estruture sua resposta nos seguintes tópicos:
-1. **Perfil Psicológico e Técnico da Banca (${banca})**: Como ela constrói os enunciados (casos práticos longos, literalidade de lei seca, jurisprudência STF/STJ ou doutrina?).
-2. **Tópicos Mais Quentes e Incidência**: O que tem maior probabilidade de cair dentro desse assunto.
-3. **Pegadinhas Clássicas e Distratores**: Quais palavras ou inversões conceituais a ${banca} usa para derrubar o candidato.
-4. **Previsão & Dicas de Ouro para Revisão**: Como estudar esse tema na reta final para gabaritar.`;
-      } else {
-        userPrompt = `Crie **3 questões inéditas de nível difícil (padrão Auditor Fiscal)** rigorosamente no estilo da banca **${banca}** sobre o tema: **${topic || 'Assunto enviado no contexto'}**.
-${contextText ? `\nBaseie-se no estilo destas questões/edital de referência:\n"""\n${contextText}\n"""\n` : ''}
-Regras:
-- Se a banca for Cebraspe, faça itens de CERTO ou ERRADO com enunciado contextualizado. Para FGV, FCC ou Vunesp, faça questões de múltipla escolha (A a E) com casos práticos ou cobrança cirúrgica.
-- Apresente primeiro as 3 questões limpas.
-- Ao final, forneça o **Gabarito Comentado Detalhado**, explicando por que cada alternativa está certa ou errada e apontando a armadilha típica da ${banca}.`;
-      }
+      const prompt = mode === 'profile'
+        ? `Faça um Raio-X Estratégico da banca ${banca} sobre: ${topic || 'Assunto enviado'}.\n${contextText ? `Contexto:\n${contextText}` : ''}`
+        : `Crie 3 questões inéditas no estilo ${banca} sobre: ${topic || 'Assunto enviado'}, com gabarito comentado.\n${contextText ? `Contexto:\n${contextText}` : ''}`;
 
       try {
-        const markdownResponse = await callGeminiWithBackoff(systemPrompt, userPrompt, userApiKey);
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(userApiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }]
+          })
+        });
+        const data = await res.json();
+        const text = data.candidates?.[0]?.content?.parts?.[0]?.text || 'Sem resposta.';
         loadingState.classList.add('hidden');
         resultContent.classList.remove('hidden');
-        resultContent.innerHTML = marked.parse(markdownResponse);
+        resultContent.innerHTML = window.marked ? marked.parse(text) : text;
         saveBtn.classList.remove('hidden');
-
         lastGeneratedAiReport = {
           id: 'ai-' + Date.now(),
           banca,
-          topic: topic || 'Análise de Questões/Edital',
-          type: mode === 'profile' ? 'Raio-X da Banca (IA)' : 'Simulado Inédito (IA)',
+          topic: topic || 'Análise IA',
+          type: mode === 'profile' ? 'Raio-X IA' : 'Questões IA',
           date: new Date().toLocaleDateString('pt-BR'),
-          content: markdownResponse
+          content: text
         };
       } catch (err) {
-        console.error('Erro na chamada Gemini API:', err);
         loadingState.classList.add('hidden');
         emptyState.classList.remove('hidden');
-        showToast('Erro na API do Gemini. Verifique se sua chave é válida.', 'error');
+        showToast('Erro ao consultar a Gemini API.', 'error');
       }
     };
 
-    async function callGeminiWithBackoff(systemPrompt, userQuery, apiKey) {
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
-
-      const payload = {
-        contents: [{ parts: [{ text: userQuery }] }],
-        systemInstruction: { parts: [{ text: systemPrompt }] }
-      };
-
-      const delays = [1000, 2000, 4000];
-      for (let attempt = 0; attempt <= delays.length; attempt++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload)
-          });
-
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
-
-          const result = await response.json();
-          const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!text) throw new Error('Resposta vazia da IA');
-          return text;
-        } catch (err) {
-          if (attempt === delays.length) throw err;
-          await new Promise(res => setTimeout(res, delays[attempt]));
-        }
-      }
-    }
-
-    window.saveCurrentAiReport = async function() {
+    window.saveCurrentAiReport = function() {
       if (!lastGeneratedAiReport) return;
       window.appState.aiReports = window.appState.aiReports || [];
       window.appState.aiReports.unshift(lastGeneratedAiReport);
       document.getElementById('btn-save-ai-report').classList.add('hidden');
       saveStateToStorage();
-      showToast('Análise salva no seu histórico!', 'success');
+      showToast('Análise salva!', 'success');
     };
 
     function renderSavedAiReports() {
       const container = document.getElementById('saved-ai-reports-list');
       const reports = window.appState.aiReports || [];
+      if (!container) return;
       if (reports.length === 0) {
-        container.innerHTML = `<p class="text-xs text-slate-400">Nenhuma análise salva ainda. Gere uma análise acima e clique em "Salvar no Histórico".</p>`;
+        container.innerHTML = `<p class="text-xs text-slate-400">Nenhuma análise salva ainda.</p>`;
         return;
       }
 
@@ -2996,7 +2623,7 @@ Regras:
             </div>
             <p class="text-xs font-bold text-navy-900 mt-1">${rep.topic}</p>
           </div>
-          <button onclick="deleteAiReport('${rep.id}')" class="text-slate-400 hover:text-bordeaux-700 p-1.5">
+          <button type="button" onclick="deleteAiReport('${rep.id}')" class="text-slate-400 hover:text-bordeaux-700 p-1.5">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>
         </div>
@@ -3010,19 +2637,16 @@ Regras:
       document.getElementById('ai-loading-state').classList.add('hidden');
       const resultContent = document.getElementById('ai-result-content');
       resultContent.classList.remove('hidden');
-      resultContent.innerHTML = marked.parse(rep.content);
+      resultContent.innerHTML = window.marked ? marked.parse(rep.content) : rep.content;
       document.getElementById('btn-save-ai-report').classList.add('hidden');
     };
 
-    window.deleteAiReport = async function(reportId) {
+    window.deleteAiReport = function(reportId) {
       window.appState.aiReports = (window.appState.aiReports || []).filter(r => r.id !== reportId);
       saveStateToStorage();
       showToast('Análise removida.', 'success');
     };
 
-    // =========================================================================
-    // 8. EXPORTAR / IMPORTAR BACKUP JSON
-    // =========================================================================
     window.exportBackupJSON = function() {
       const dataStr = JSON.stringify(window.appState, null, 2);
       const blob = new Blob([dataStr], { type: 'application/json' });
@@ -3039,27 +2663,24 @@ Regras:
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = async (e) => {
+      reader.onload = (e) => {
         try {
           const parsed = JSON.parse(e.target.result);
           if (!parsed.subjects || !Array.isArray(parsed.subjects)) {
-            throw new Error('Formato de arquivo inválido');
+            throw new Error('Formato inválido');
           }
           window.appState = parsed;
           window.selectedSubjectId = window.appState.subjects[0]?.id || null;
           saveStateToStorage();
           showToast('Backup restaurado com sucesso!', 'success');
         } catch (err) {
-          showToast('Arquivo JSON inválido ou corrompido.', 'error');
+          showToast('Arquivo JSON inválido.', 'error');
         }
       };
       reader.readAsText(file);
       event.target.value = '';
     };
 
-    // =========================================================================
-    // 9. RENDERIZAÇÃO GERAL & BOOT
-    // =========================================================================
     function renderAll() {
       renderDashboard();
       renderScheduleSection();
@@ -3067,12 +2688,221 @@ Regras:
       renderExamsSection();
       renderErrorNotebookSection();
       renderSavedAiReports();
-      lucide.createIcons();
+      if (window.lucide) lucide.createIcons();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       initLocalStorageApp();
     });
   </script>
+<script>
+(function(){
+const M={const:['sub-const','Direito Constitucional'],adm:['sub-adm','Direito Administrativo'],ti:['sub-ti','Tecnologia da Informação'],port:['sub-port','Português'],trib:['sub-trib','Direito Tributário'],cont:['sub-cont-possati','Contabilidade']};
+const SEQ=['ti','const','port','trib','ti','adm','port','trib','const','cont','ti','port','trib','adm'];
+const DIAS=['Seg','Seg','Ter','Ter','Qua','Qua','Qui','Qui','Sex','Sex','Sáb','Sáb','Sáb','Sáb'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const br=s=>s?s.split('-').reverse().join('/'):'';
+const S=()=>window.appState;
+const C=()=>{const c=S().cycle||(S().cycle={pos:0,hist:[],draft:{},run:0,start:null});return c;};
+const persist=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(S()));
+const elapsed=()=>C().run+(C().start?Math.floor((Date.now()-C().start)/1000):0);
+const card='bg-white rounded-2xl border border-cream-200 p-5 shadow-sm';
+const inp='w-full bg-cream-50 border border-cream-200 rounded-xl p-2.5 text-sm';
+const btn='px-4 py-2.5 rounded-xl text-sm font-semibold ';
+
+function plan(k){
+  const h=C().hist.filter(x=>x.k===k), n=h.length+1;
+  const pdfs=h.reduce((m,x)=>x.type==='novo'?Math.max(m,...x.pdfs):m,0);
+  const revs=p=>h.filter(x=>x.type==='revisao'&&x.pdfs.includes(p)).length;
+  if(n%3===0&&pdfs){
+    const all=Array.from({length:pdfs},(_,i)=>i+1);
+    const due=n===3?[1]:all.filter(p=>revs(p)<3);
+    return {n,type:'revisao',pdfs:due.length?due:all,revs};
+  }
+  return {n,type:'novo',pdfs:[pdfs+1],last:pdfs,revs};
+}
+const erros=(k,pdfs)=>(S().errorNotebook||[]).filter(e=>e.subjectId===M[k][0]&&!e.reviewed);
+
+function render(){
+  const el=$('view-ciclos'); if(!el||!S())return;
+  const c=C(), k=SEQ[c.pos], p=plan(k), d=c.draft, pend=erros(k);
+  const now=new Date(), mon=new Date(now); mon.setDate(now.getDate()-((now.getDay()+6)%7));
+  const ini=iso(mon);
+  const min=(S().studySessions||[]).filter(s=>s.date>=ini&&new Date(s.date+'T12:00').getDay()!==0).reduce((a,s)=>a+s.minutes,0);
+  const rv=p.type==='revisao';
+  el.innerHTML=`
+  <div><h2 class="text-2xl font-extrabold text-navy-900">Ciclo básico</h2>
+  <p class="text-sm text-slate-600">${Math.floor(min/60)}h${String(min%60).padStart(2,'0')} de 21h nesta semana. Domingo é livre: simulado, sem contar horas.</p>
+  <div class="h-2 mt-2 bg-cream-200 rounded-full overflow-hidden"><div class="h-full bg-emerald-850" style="width:${Math.min(100,min/12.6)}%"></div></div></div>
+  <div class="${card}"><p class="text-sm mb-2"><b>Ciclos completos: ${Math.floor(c.hist.length/SEQ.length)}</b>. Sequência dos estudos:</p>${SEQ.map((x,i)=>{const ok=i<c.pos;return `<button onclick="cicloIr(${i})" class="w-full flex justify-between text-sm text-left px-3 py-2 mb-1 rounded ${i===c.pos?'bg-cream-100 font-bold':''}" style="border-left:4px solid ${ok||i===c.pos?'#3DB38C':'#cbd3d9'}"><span>${DIAS[i]}: ${M[x][1]}</span><span>${ok?'✓ feito':'1h30'}</span></button>`}).join('')}</div>
+  <div class="${card} space-y-3">
+    <h3 class="text-xl font-bold">${M[k][1]} — ${p.n}º ciclo</h3>
+    <p class="text-sm">${rv?`<b>Revisão do PDF ${p.pdfs.join(', ')}</b>: refaça as erradas e faça mais 10 a 15 questões de cada.`:`<b>Teoria: PDF ${p.pdfs[0]}</b>${p.n===2?' (ou a continuação do PDF 1)':''}`}</p>
+    ${rv&&pend.length?`<p class="text-sm text-bordeaux-700">${pend.length} erro(s) pendente(s) desta matéria. <button class="underline" onclick="navigateTo('error-notebook')">Abrir caderno</button></p>`:''}
+    <div class="text-4xl font-bold tabular-nums" id="ciclo-clock"></div>
+    <div class="flex flex-wrap gap-2">
+      <button onclick="cicloTimer()" class="${btn}bg-terracotta-500 text-white">${c.start?'Pausar':'Iniciar'}</button>
+      <button onclick="openAddErrorModal('${M[k][0]}',${p.n})" class="${btn}bg-cream-100">Registrar erro</button>
+    </div>
+    <input class="${inp}" placeholder="Conteúdo estudado (ex.: controle de constitucionalidade)" value="${esc(d.title)}" oninput="cicloDraft('title',this.value)">
+    <textarea class="${inp}" rows="3" placeholder="Como foi a aula? Onde teve dificuldade?" oninput="cicloDraft('comment',this.value)">${esc(d.comment)}</textarea>
+    ${!rv&&p.last?`<label class="flex gap-2 text-sm"><input type="checkbox" ${d.cont?'checked':''} onchange="cicloDraft('cont',this.checked)"> Foi continuação do PDF ${p.last}</label>`:''}
+    <div class="grid grid-cols-3 gap-2 text-xs">
+      <label>Minutos<input type="number" min="1" class="${inp}" placeholder="${Math.round(elapsed()/60)||90}" value="${esc(d.min)}" oninput="cicloDraft('min',this.value)"></label>
+      <label>Questões feitas<input type="number" min="0" class="${inp}" value="${esc(d.qd)}" oninput="cicloDraft('qd',this.value)"></label>
+      <label>Acertos<input type="number" min="0" class="${inp}" value="${esc(d.qr)}" oninput="cicloDraft('qr',this.value)"></label>
+    </div>
+    <button onclick="cicloConcluir()" class="${btn}bg-emerald-900 text-white">Concluir ciclo</button>
+  </div>
+  <div class="${card}"><h3 class="font-bold mb-2">Revisões por PDF (meta: 3)</h3>
+  ${Object.keys(M).map(x=>{const q=plan(x),h=c.hist.filter(y=>y.k===x),t=h.reduce((m,y)=>y.type==='novo'?Math.max(m,...y.pdfs):m,0);return `<p class="text-sm py-1"><b>${M[x][1]}:</b> ${t?Array.from({length:t},(_,i)=>`PDF ${i+1} (${Math.min(3,q.revs(i+1))}/3)`).join(', '):'ainda não começou'}</p>`}).join('')}</div>
+  <div class="${card}"><h3 class="font-bold mb-2">Diário das aulas</h3>
+  ${c.hist.length?c.hist.map((h,i)=>`<div class="py-3 border-t border-cream-200 text-sm"><p><b>${M[h.k][1]}, ${h.n}º ciclo</b> em ${br(h.date)}: ${h.type==='novo'?'PDF':'revisão PDF'} ${h.pdfs.join(', ')} ${esc(h.title)}${h.qd?` (${esc(h.qr||0)}/${esc(h.qd)} acertos)`:''}</p><textarea class="${inp} mt-1" rows="2" placeholder="Comentário" oninput="cicloNota(${i},this.value)">${esc(h.comment)}</textarea></div>`).reverse().join(''):'<p class="text-sm text-slate-500">Conclua o primeiro ciclo para começar o diário.</p>'}</div>`;
+  tick();
+}
+function tick(){
+  const e=$('ciclo-clock'); if(!e||!S())return;
+  const r=Math.max(0,5400-elapsed());
+  e.textContent=r?formatSecondsToHMS(r):'90 min completos';
+}
+setInterval(tick,1000);
+window.cicloSubject=k=>M[k]?.[0];
+window.cicloRevisoes=()=>Object.keys(M).flatMap(k=>{const h=C().hist.filter(x=>x.k===k),t=h.reduce((m,x)=>x.type==='novo'?Math.max(m,...x.pdfs):m,0);return Array.from({length:t},(_,i)=>({name:M[k][1],pdf:i+1,n:plan(k).revs(i+1)})).filter(r=>r.n<3);});
+window.cicloTimer=()=>{const c=C(); if(c.start){c.run=elapsed();c.start=null}else c.start=Date.now(); persist();render();};
+window.cicloDraft=(f,v)=>{C().draft[f]=v;persist();};
+window.cicloNota=(i,v)=>{C().hist[i].comment=v;persist();};
+window.cicloIr=i=>{const c=C(); if(i===c.pos)return; if((c.start||c.run||Object.keys(c.draft).length)&&!confirm('Descartar o ciclo em andamento?'))return; Object.assign(c,{pos:i,draft:{},run:0,start:null});persist();render();};
+window.cicloConcluir=()=>{
+  const c=C(),k=SEQ[c.pos],p=plan(k),d=c.draft;
+  const minutes=Number(d.min)||Math.round(elapsed()/60);
+  if(!minutes){showToast('Inicie o cronômetro ou informe os minutos.','error');return;}
+  const cont=p.type==='novo'&&d.cont&&p.last, date=iso(new Date());
+  c.hist.push({k,n:p.n,type:p.type,pdfs:cont?[p.last]:p.pdfs,title:d.title||'',comment:d.comment||'',qd:d.qd,qr:d.qr,date});
+  S().studySessions.unshift({id:'sess-'+Date.now(),subjectId:M[k][0],minutes,date,note:`${p.n}º ciclo ${d.title||''}`});
+  Object.assign(c,{pos:(c.pos+1)%SEQ.length,draft:{},run:0,start:null});
+  saveStateToStorage();showToast('Ciclo concluído!');
+};
+
+/* Caderno de erros por matéria, conteúdo e ciclo */
+const openOld=window.openAddErrorModal;
+window.openAddErrorModal=(sid,n)=>{openOld();if(sid)$('err-entry-subject').value=sid;$('err-entry-cycle').value=n||'';};
+window.renderErrorNotebookSection=function(){
+  const list=$('error-notebook-list'),sel=$('error-subject-filter'),all=S().errorNotebook||[],subs=S().subjects;
+  $('error-nb-count-wrong').textContent=all.filter(e=>e.entryType==='wrong_unknown').length;
+  $('error-nb-count-guess').textContent=all.filter(e=>e.entryType==='guessed_right').length;
+  $('error-nb-count-pending').textContent=all.filter(e=>!e.reviewed).length;
+  const prev=sel.value||'all';
+  sel.innerHTML='<option value="all">Todas as matérias</option>'+subs.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+  sel.value=subs.some(s=>s.id===prev)?prev:'all';
+  const name=e=>(subs.find(s=>s.id===e.subjectId)||{}).name||'Matéria geral';
+  const key=e=>`${name(e)} › ${e.topic||'Sem conteúdo definido'}`;
+  const f=all.filter(e=>(window.errorTypeFilter==='all'||e.entryType===window.errorTypeFilter)&&(sel.value==='all'||e.subjectId===sel.value))
+    .sort((a,b)=>key(a).localeCompare(key(b))||(a.cycle||0)-(b.cycle||0));
+  let g='';
+  list.innerHTML=f.map(e=>{const h=key(e)!==g?`<h3 class="md:col-span-2 font-bold text-navy-900">${esc(g=key(e))}</h3>`:'';
+    return h+`<div class="${card} space-y-2 text-sm">
+    <p class="text-xs text-slate-500">${e.cycle?e.cycle+'º ciclo':'Ciclo não informado'} em ${br(e.createdAt)}. ${e.entryType==='guessed_right'?'Acertei no chute':'Errei'}. ${e.reviewed?'<b>Dominada</b>':'<b>Pendente</b>'}${e.again?`, errei de novo ${e.again}x`:''}</p>
+    <p>${esc(e.statement)}</p><p><b>Motivo:</b> ${esc(e.reason)}</p>
+    <details><summary class="cursor-pointer">Ver gabarito</summary><p>Marquei: ${esc(e.markedAnswer)}. Certo: ${esc(e.correctAnswer)}</p></details>
+    <textarea class="${inp}" rows="2" placeholder="Revisão: escreva o que aprendeu" oninput="erroRevisao('${esc(e.id)}',this.value)">${esc(e.revision)}</textarea>
+    <div class="flex gap-2 flex-wrap"><button class="${btn}bg-emerald-900 text-white" onclick="erroMarcar('${esc(e.id)}',1)">Acertei</button><button class="${btn}bg-cream-100" onclick="erroMarcar('${esc(e.id)}',0)">Errei de novo</button><button class="text-xs underline" onclick="deleteErrorEntry('${esc(e.id)}')">Excluir</button></div></div>`}).join('')||'<p class="text-sm text-slate-500">Nenhuma questão neste filtro. Use "Nova Questão no Caderno".</p>';
+};
+const erro=id=>S().errorNotebook.find(e=>e.id===id);
+window.erroRevisao=(id,v)=>{erro(id).revision=v;persist();};
+window.erroMarcar=(id,ok)=>{const e=erro(id);e.reviewed=!!ok;if(!ok)e.again=(e.again||0)+1;saveStateToStorage();};
+const all=window.renderAll;
+window.renderAll=()=>{
+  const s=S();
+  if(!s.cycleSetup){s.cycleSetup=true;s.weeklyGoalHours=21;
+    Object.values(M).forEach(([id,name])=>{if(!s.subjects.some(x=>x.id===id))s.subjects.push({id,name,category:'Ciclo Básico (Núcleo Duro)',topics:[],laws:[]});});
+    persist();}
+  all();render();$('today-schedule-banner')?.classList.add('hidden');
+};
+document.addEventListener('DOMContentLoaded',()=>navigateTo('ciclos'));
+})();
+</script>
+<style>
+body{background:#f4f6f7!important}
+#sidebar{background:#fff!important;border-right:1px solid #e1e6ea}
+#sidebar *{color:#3d4a55!important;border-color:#e1e6ea!important}
+#sidebar [class*="bg-emerald"],#sidebar [class*="bg-terracotta"]{background:#eef6f3!important}
+#sidebar .nav-btn:not(.bg-emerald-850){background:transparent!important}
+</style>
+<script>
+(function(){
+const $=id=>document.getElementById(id),S=()=>window.appState;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+const dia=n=>{const d=new Date();d.setDate(d.getDate()+n);return d};
+const hm=m=>`${Math.floor(m/60)}h${String(m%60).padStart(2,'0')}min`;
+const card='bg-white rounded-xl border border-cream-200 p-4 shadow-sm';
+const lab='text-xs font-semibold text-slate-500';
+const bar=(v,m,c='#4DBF99')=>`<div class="h-3 rounded-full bg-cream-200 overflow-hidden"><div style="width:${Math.min(100,m?v/m*100:0)}%;background:${c};height:100%"></div></div>`;
+const pct=(a,t)=>t?Math.round(a/t*100):0;
+const badge=(a,t)=>{const p=pct(a,t);return `<span class="px-1.5 rounded text-xs font-bold ${!t?'':p>=80?'bg-emerald-100 text-emerald-800':p>=60?'bg-amber-100 text-amber-800':'bg-red-100 text-red-700'}">${p}</span>`};
+const stats=s=>{const h=(S().cycle?.hist||[]).filter(x=>x.subjectId===s.id||window.cicloSubject(x.k)===s.id);
+  return{min:S().studySessions.filter(x=>x.subjectId===s.id).reduce((a,x)=>a+x.minutes,0),
+  t:s.topics.reduce((a,x)=>a+(x.totalQ||0),0)+h.reduce((a,x)=>a+(+x.qd||0),0),
+  c:s.topics.reduce((a,x)=>a+(x.correctQ||0),0)+h.reduce((a,x)=>a+(+x.qr||0),0)}};
+const FRASES=['Constância vence intensidade.','Uma questão errada hoje é um ponto a mais na prova.','Feito é melhor que perfeito: cumpra o ciclo.','Descanso também faz parte do plano.'];
+const open=new Set();
+
+function home(){
+  const el=$('view-home');if(!el)return;
+  const subs=S().subjects,ses=S().studySessions,st=subs.map(s=>[s,stats(s)]);
+  const min=ses.reduce((a,x)=>a+x.minutes,0),t=st.reduce((a,[,x])=>a+x.t,0),c=st.reduce((a,[,x])=>a+x.c,0);
+  const tops=subs.flatMap(s=>s.topics),done=tops.filter(x=>x.status==='Concluído').length;
+  const days=new Set(ses.map(x=>x.date));
+  let seq=0;for(let i=days.has(iso(dia(0)))?0:1;i<400;i++){const d=dia(-i);if(days.has(iso(d)))seq++;else if(d.getDay()!==0)break;}
+  const mon=-((new Date().getDay()+6)%7),week=[0,1,2,3,4,5,6].map(i=>iso(dia(mon+i)));
+  const perDay=week.map(d=>ses.filter(x=>x.date===d).reduce((a,x)=>a+x.minutes,0));
+  const wm=perDay.slice(0,6).reduce((a,b)=>a+b,0);
+  const wq=(S().cycle?.hist||[]).filter(x=>x.date>=week[0]).reduce((a,x)=>a+(+x.qd||0),0),mq=S().metaQ||150;
+  const left=S().examDate?Math.ceil((new Date(S().examDate+'T00:00')-new Date(iso(dia(0))+'T00:00'))/864e5):null;
+  el.innerHTML=`<h2 class="text-2xl font-extrabold border-b border-cream-200 pb-2">Home</h2>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+   <div class="${card}"><p class="${lab}">Tempo de estudo</p><p class="text-3xl font-bold text-right mt-4">${hm(min)}</p></div>
+   <div class="${card}"><p class="${lab}">Desempenho</p><p class="text-xs">${c} acertos, ${t-c} erros</p><p class="text-3xl font-bold text-right">${pct(c,t)}%</p></div>
+   <div class="${card}"><p class="${lab}">Progresso no edital</p><p class="text-xs">${done} de ${tops.length} tópicos</p><p class="text-3xl font-bold text-right">${pct(done,tops.length)}%</p></div>
+   <div class="${card} italic text-center text-sm flex items-center justify-center">${FRASES[new Date().getDate()%FRASES.length]}</div>
+  </div>
+  <div class="${card}"><p class="${lab}">Constância nos estudos</p><p class="text-sm my-1">Você está há <b>${seq} dia(s)</b> sem falhar. Domingo não quebra a sequência.</p>
+   <div class="flex gap-1">${Array.from({length:14},(_,i)=>{const d=dia(i-13),ok=days.has(iso(d)),sun=d.getDay()===0;return `<div title="${iso(d)}" class="flex-1 text-center rounded py-1 text-xs ${ok?'bg-emerald-200':sun?'bg-cream-100':'bg-red-100'}">${ok?'✓':sun?'•':'✕'}</div>`}).join('')}</div></div>
+  <div class="grid lg:grid-cols-3 gap-4">
+   <div class="${card} lg:col-span-2 overflow-x-auto"><p class="${lab} mb-2">Painel</p><table class="w-full text-sm"><tr class="text-left"><th>Disciplina</th><th>Tempo</th><th>✓</th><th>✕</th><th>Total</th><th>%</th></tr>
+    ${st.map(([s,x])=>`<tr class="border-t border-cream-200"><td class="py-1.5 text-emerald-900 font-medium">${esc(s.name)}</td><td>${x.min?hm(x.min):'-'}</td><td class="text-green-600">${x.c}</td><td class="text-red-500">${x.t-x.c}</td><td>${x.t}</td><td>${badge(x.c,x.t)}</td></tr>`).join('')}</table></div>
+   <div class="space-y-4">
+    <div class="${card}"><p class="${lab}">Contagem para a prova</p><p class="text-3xl font-bold my-1">${left===null?'-':left<0?'Data passou':left+' dias'}</p><input type="date" class="text-sm border border-cream-200 rounded p-1" value="${esc(S().examDate)}" onchange="homeSet('examDate',this.value)"></div>
+    <div class="${card} space-y-2 text-xs"><p class="${lab}">Metas de estudo semanal</p><p>Horas: ${hm(wm)} de 21h</p>${bar(wm,1260)}<p>Questões: ${wq} de <input type="number" min="1" class="w-16 border border-cream-200 rounded" value="${mq}" onchange="homeSet('metaQ',+this.value)"></p>${bar(wq,mq,'#8b6cf0')}</div>
+    <div class="${card}"><p class="${lab}">Estudo semanal</p><div class="flex items-end gap-2 h-32 mt-2">${perDay.map((m,i)=>`<div class="flex-1 h-full flex flex-col justify-end text-center text-[10px]"><div title="${hm(m)}" style="height:${Math.min(80,m/360*80)}%;background:#4DBF99" class="rounded-t"></div>${['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'][i]}</div>`).join('')}</div></div>
+   </div></div>
+  <div class="${card}"><p class="${lab} mb-1">Revisões pendentes</p>${window.cicloRevisoes().map(r=>`<p class="text-sm py-1.5 border-t border-cream-200"><b>${esc(r.name)}</b>, PDF ${r.pdf}: ${r.n} de 3 revisões feitas</p>`).join('')||'<p class="text-sm">Nada pendente. As revisões aparecem depois do primeiro PDF.</p>'}</div>`;
+}
+function edital(){
+  const el=$('view-edital');if(!el)return;
+  const tops=S().subjects.flatMap(s=>s.topics),done=tops.filter(x=>x.status==='Concluído').length;
+  el.innerHTML=`<h2 class="text-2xl font-extrabold border-b border-cream-200 pb-2">Edital verticalizado</h2>
+  <div class="${card}"><p class="text-sm mb-2">${done} de ${tops.length} tópicos concluídos</p>${bar(done,tops.length)}</div>
+  ${S().subjects.map((s,i)=>`<details class="${card}" ${open.has(s.id)?'open':''} ontoggle="editalOpen(${i},this.open)"><summary class="cursor-pointer font-semibold">${esc(s.name)} <span class="text-xs text-slate-500">${s.topics.filter(x=>x.status==='Concluído').length}/${s.topics.length}</span></summary>
+   <div class="overflow-x-auto"><table class="w-full text-sm mt-2"><tr class="text-left"><th>Tópico</th><th>✓</th><th>Feitas</th><th>%</th><th>Último estudo</th><th>Link</th></tr>
+   ${s.topics.map((t,j)=>`<tr class="border-t border-cream-200"><td class="py-1.5"><label class="flex gap-2"><input type="checkbox" ${t.status==='Concluído'?'checked':''} onchange="editalSet(${i},${j},'status',this.checked)">${esc(t.name)}</label></td>
+   ${['correctQ','totalQ'].map(f=>`<td><input type="number" min="0" class="w-14 border border-cream-200 rounded" value="${t[f]||0}" onchange="editalSet(${i},${j},'${f}',this.value)"></td>`).join('')}<td>${badge(t.correctQ,t.totalQ)}</td><td>${t.last?t.last.split('-').reverse().join('/'):'-'}</td>
+   <td class="whitespace-nowrap">${/^https?:\/\//.test(t.link)?`<a class="underline" target="_blank" rel="noopener" href="${esc(t.link)}">Abrir</a> `:''}<button class="text-emerald-900" onclick="editalLink(${i},${j})">${t.link?'Editar':'Adicionar'}</button></td></tr>`).join('')}</table></div>
+   <input class="mt-2 w-full border border-cream-200 rounded-lg p-2 text-sm" placeholder="Novo tópico (digite e aperte Enter)" onkeydown="if(event.key==='Enter')editalAdd(${i},this.value)"></details>`).join('')}`;
+}
+window.homeSet=(k,v)=>{S()[k]=v;saveStateToStorage();};
+window.editalOpen=(i,o)=>{const id=S().subjects[i].id;o?open.add(id):open.delete(id);};
+window.editalSet=(i,j,f,v)=>{const t=S().subjects[i].topics[j];
+  if(f==='status')t.status=v?'Concluído':'Não iniciado';else{t[f]=Math.max(0,+v||0);if(f==='correctQ')t.totalQ=Math.max(t.totalQ||0,t.correctQ);else t.correctQ=Math.min(t.correctQ||0,t.totalQ);}
+  t.last=iso(dia(0));saveStateToStorage();};
+window.editalLink=(i,j)=>{const t=S().subjects[i].topics[j],v=prompt('Link do PDF, videoaula ou resumo:',t.link||'https://');if(v!==null){t.link=v.trim();saveStateToStorage();}};
+window.editalAdd=(i,n)=>{if(!n.trim())return;S().subjects[i].topics.push({id:'t-'+Date.now(),name:n.trim(),status:'Não iniciado',totalQ:0,correctQ:0});saveStateToStorage();};
+const all=window.renderAll;
+window.renderAll=()=>{all();home();edital();};
+document.addEventListener('DOMContentLoaded',()=>navigateTo('home'));
+})();
+</script>
 </body>
 </html>
